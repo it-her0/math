@@ -1,0 +1,1301 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[margin=28mm,headheight=14pt]{geometry}
+\usepackage{amssymb}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Polynomial dimension bounds for large solutions in the absolute quantitative Subspace Theorem},pdfauthor={Anonymous}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Qb}{\overline{\mathbb Q}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\Rr}{\mathcal R}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\vol}{\mathcal V}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\vartheta}
+\newcommand{\nn}[1]{\lVert #1\rVert}
+\newcommand{\EF}{\cite{EF}}
+\newcommand{\eff}[1]{\cite[#1]{EF}}
+\newcommand{\parhead}[1]{\smallskip\noindent\textit{#1.}\enspace}
+\emergencystretch=2em
+\raggedbottom
+\numberwithin{equation}{section}
+\begin{document}
+\title[Polynomial dimension bounds for large solutions]{Polynomial dimension bounds for large solutions\\ in the absolute quantitative Subspace Theorem}
+\author{Anonymous}
+\date{17 December 2026}
+\keywords{Quantitative Subspace Theorem, twisted heights, auxiliary polynomials, Diophantine approximation}
+\thanks{Unrefereed preprint. OpenAI Codex was used to develop the mathematical arguments, prepare the manuscript and carry out partial checks.}
+\begin{abstract}
+For a fixed system of simultaneous linear inequalities we give a
+bound polynomial in the dimension for the number of proper subspaces
+covering the large solutions. In the absolute parametric setting our
+count is $O(n^7\delta^{-3}\log(3R)\log(3n\delta^{-1}\log(3R)))$,
+where $R$ bounds the number of distinct forms and $\delta$ measures
+the saving in twisted height. At each parameter above the threshold
+of Evertse and Ferretti a single member of the list contains all
+the solutions, including those over algebraic extensions.
+This yields a polynomial dimension bound in the large-solution setting
+of Evertse's 2010 survey. Separately we give common intervals for
+semistable systems in which both forms and weights may vary on a
+fixed support for the weights. We use rectangular matrices of
+variables, a determinant factor in a basis of polynomials and a
+specialization to hyperplanes. For a fixed system the coefficient
+conditions depend only on spans of initial segments of the original
+ordered bases cut by a common annihilator.
+\end{abstract}
+\maketitle
+
+\section{The questions and the results}
+In his survey \cite[p.~8]{survey} Evertse asks how far the dependence
+on dimension in the quantitative Subspace Theorem can be reduced.
+Immediately after the large-solution theorem he suggests polynomial
+dependence as a possible goal. We address that suggestion for fixed
+systems of simultaneous inequalities. The explicit open problem about
+\emph{small} solutions following Theorem 2.2 on the same page remains
+outside the argument. We also leave aside the cost of decomposing
+a product inequality into simultaneous systems.
+
+Here is the large-solution consequence in the survey's notation, with
+a separate symbol for the inhomogeneous height. We normalize absolute
+values to satisfy the product formula. For a place $v$ of a number
+field $K$ above the place $v_*$ of $\mathbb Q$, extend the usual
+absolute value at $v_*$ to $K_v$ and raise it to
+$[K_v:\mathbb Q_{v_*}]/[K:\mathbb Q]$. Write
+$s(v)=[K_v:\mathbb R]/[K:\mathbb Q]$ at infinity and zero otherwise.
+For vectors use the local maximum norm $\nn{x}_v$, and set
+\[
+ H(x)=\prod_v\nn{x}_v,\qquad H_a(x)=\prod_v\max(1,\nn{x}_v).
+\]
+The products for algebraic coordinates are taken over any number
+field containing them. All logarithms are natural. The implied
+constants throughout are absolute.
+
+\begin{theorem}[Large $S$-integral solutions]\label{large}
+Let $n\ge2$, $0<\delta\le1$ and $S$ be a finite set of places of $K$
+containing all infinite places. At $v\in S$ take a basis of forms
+$L_{iv}$ in $n$ variables with coefficients in $\overline{K_v}$
+algebraic over $K$. Count distinct forms using a fixed $K$-embedding
+$\Qb\to\overline{K_v}$ at each place.
+Suppose there are at most $R$ forms, and each individual coefficient
+has degree at most $D$ over $K$ and height $H_a$ at most $H_a^*$.
+Write $L_v$ for the matrix of rows $L_{iv}$. Fix positive $C_v$ and
+real $c_{iv}$ with
+\[
+ \prod_{v\in S}C_v\le\prod_{v\in S}\nn{\det L_v}_v^{1/n},\quad
+ \sum_{v\in S,i} c_{iv}\le-\delta,\quad
+ \max_i c_{iv}=s(v).
+\]
+Put $P=RD^n$. The solutions $x\in\mathcal O_S^n$ of
+\[
+ \nn{L_{iv}(x)}_v\le C_v H_a(x)^{c_{iv}}\quad(v\in S,\ 1\le i\le n),
+ \qquad H_a(x)\ge\max\{H_a^*,n^{2n/\delta}\}
+\]
+are covered by proper $K$-linear subspaces of $K^n$ numbering
+\begin{align}
+ &\ll n^{10}\delta^{-3}\log(3P)\log\big(3n\delta^{-1}\log(3P)\big)
+ \label{largecount}\\
+ &\ll n^{11}\delta^{-3}\log(3RD)\log\big(3n\delta^{-1}\log(3RD)\big).
+ \nonumber
+\end{align}
+If the joint coefficient field of each form has degree at most $D$,
+one can take $P=RD$ in the first bound.
+\end{theorem}
+
+The exponent $n$ on $D$ in $RD^n$ accounts for the coefficientwise
+assumption in \cite[(2.4)]{survey}. It costs at most one extra power
+of $n$ in \eqref{largecount}. Our main fixed result is an absolute
+statement with parameters, from which we deduce this theorem and
+a projective version for algebraic points.
+
+\subsection*{Absolute notation}
+Let $M_K$ denote the places of $K$. For $E/K$ finite and $w\mid v$ write
+$\rho_{wv}=[E_w:K_v]/[E:K]$. Then $\sum_{w\mid v}\rho_{wv}=1$ and
+$\nn{a}_w=\nn{a}_v^{\rho_{wv}}$ on $K$. Write $H_2$ for the absolute
+height obtained from $H$ by using the Euclidean norm raised to $s(w)$
+at infinity and the maximum norm elsewhere. For a subspace use the
+height of the exterior product of a basis, and for a polynomial the
+height of its coefficient vector. The product formula gives invariance
+under a change of basis for the subspace and under common scaling.
+All subspaces of $\Qb^n$ are linear over $\Qb$.
+
+A normalized system $(L,c)$ of dimension $n$ has $L_v\in
+\mathrm{GL}_n(K)$ at every place, at most $R$ distinct rows in their
+union $\LL$, and real weights zero outside finitely many places, with
+\begin{equation}\label{normalized}
+ \sum_i c_{iv}=0,\qquad \gamma_v=\max_i c_{iv},\qquad
+ \sum_v\gamma_v\le1 .
+\end{equation}
+For $Q\ge1$ put
+\begin{align*}
+ \Delta_L&=\prod_v\nn{\det L_v}_v,\qquad
+ H_L=\prod_v H_{Lv},\qquad
+ H_{Lv}=\max_{L_1,\ldots,L_n\in\LL}\nn{\det(L_1,\ldots,L_n)}_v,\\
+ H_{L,c,Q}(x)&=\prod_v\prod_{w\mid v}\max_i
+ \left(\nn{L_{iv}(x)}_w Q^{-\rho_{wv}c_{iv}}\right),\qquad x\in E^n,\\
+ S_Q&=\{x\in\Qb^n:H_{L,c,Q}(x)\le\Delta_L^{1/n}Q^{-\delta}\}.
+\end{align*}
+Here $E$ can be enlarged without changing the height. There are only
+finitely many matrices, so outside finitely many places all are integral
+with integral inverse. In particular $H_L\ge1$ and $\Delta_L\le H_L$.
+
+For a subspace $W$ let $\wt(W)$ be the sum over $v$ of the minimum of
+$\sum_{i\in I}c_{iv}$ over sets whose restricted rows form a basis
+of $W^*$. Put $\wt(0)=0$. Among proper subspaces maximize
+$\wt(W)/(n-\dim W)$ and take the maximizer $T$ of least dimension.
+This is the unique exceptional space of \eff{(2.21), Lemma 15.2},
+defined over $K$. Call the system semistable when every proper
+subspace has nonpositive weight, equivalently $T=0$.
+
+\begin{theorem}[Fixed absolute system]\label{fixed}
+Fix one normalized system for all $Q$, with $R\ge n\ge2$ and
+$0<\delta\le1$. Put
+\[
+ C_0=\max(H_L^{1/R},n^{1/\delta}),\quad
+ L_0=\log(3R),\quad \omega_0=\delta^{-1}L_0,\quad B_0=\log(3n\omega_0).
+\]
+All $Q\ge C_0$ with $S_Q\not\subseteq T$ lie in intervals
+$[A,A^{\omega_0})$, $A\ge C_0$, numbering
+\begin{equation}\label{fixedint}
+ \ll n^7\delta^{-2}L_0\, B_0/\log\omega_0
+ \ll n^7\delta^{-2}L_0(1+\log n).
+\end{equation}
+There is a list of proper subspaces defined over $K$, numbering
+\begin{equation}\label{fixedcover}
+ \ll n^7\delta^{-3}L_0 B_0 ,
+\end{equation}
+such that for each $Q\ge C_0$ one member contains the entire $S_Q$.
+Explicit bounds are given in \eqref{J}.
+\end{theorem}
+
+\subsection*{Comparison at the fixed threshold}
+The estimates of Evertse and Ferretti \eff{Theorems 2.3 and 2.1}
+at the same threshold have respective bounds
+$10^5 4^n n^{10}\delta^{-2}\log(3R/\delta)$ and
+$10^6 4^n n^{10}\delta^{-3}\log(3R/\delta)\log\omega_0$,
+up to integer parts. Our comparison concerns the dependence on
+dimension. The explicit constants below are large, and we make no
+claim that the numerical bounds improve in every range.
+
+In both comparisons $L$ and $c$ are fixed before the list is chosen.
+The subspace selected from the list may depend on $Q$, but the same
+choice works for every algebraic point of $S_Q$. Neither the degree
+of the ground field nor the cardinality of the support of $c$ occurs
+in \eqref{fixedcover}. The threshold $C_*$ used during the proof
+can be far larger than $C_0$. Section~\ref{restore} counts the
+intervals needed between these two thresholds explicitly.
+
+\subsection*{A different question for varying systems}
+
+\begin{theorem}[Moving forms and weights]\label{moving}
+Take an arbitrary nonempty family of normalized semistable systems
+over the same $K$, with $R\ge n\ge2$ and $0<\delta\le1$. In each system
+some finite place has the coordinate basis with zero weights.
+The supports of the weights lie in a fixed set $S\subset M_K$,
+$|S|\le s$, $1\le s<\infty$. Put
+\begin{align*}
+ \kappa&=\max\left(1,\sup_{(L,c)}n^{-1}\sum_{v,i}c_{iv}^2\right),
+ & u&=\log(4s+4),\\
+ m&=\ceil{10^8s\kappa n^6\delta^{-2}u},
+ &\tau&=\delta/(10^6n^4),\\
+ \omega&=100n m^2/\tau,
+ &\Phi&=(100Rn)^{100n}\omega^{100m}.
+\end{align*}
+One may replace $\kappa$ by an upper bound. The union of the parameters
+for which some system in the family admits $0\ne x\in\Qb^n$ satisfying
+\begin{equation}\label{movinginput}
+ \log Q\ge\Phi\log(2H_L),\qquad H_{L,c,Q}(x)\le Q^{-\delta}
+\end{equation}
+is covered by at most $m-1$ common intervals $[A,A^\omega]$.
+\end{theorem}
+
+Indeed $\sum_i(\gamma_v-c_{iv})=n\gamma_v$ with nonnegative terms,
+so $\sum_i c_{iv}^2\le n(n-1)\gamma_v^2$ and we may always take
+$\kappa\le n$. The form count and determinant height in this statement
+are individual to each system. The union of the forms may be infinite.
+If $H_L\le H_*$ throughout the family, adjoining
+$[1,(2H_*)^\Phi)$ suffices to include all smaller parameters.
+
+The fixed semistable interval theorem \eff{Theorem 8.1} has a factor
+$61n^6 4^n\delta^{-2}$ outside its logarithm. Stephan
+\cite[Proposition 3.1]{Stephan} obtains common intervals for varying
+weights with fixed forms, a common distinguished place and a shared
+upper bound for the local maxima with sum at most one. His
+Theorem~2.1 also treats exceptional subspaces outside the semistable
+case. In Theorem~\ref{moving} the forms may vary, and the bound on
+the sum of the maxima in \eqref{normalized} is imposed separately
+on each system. We require semistability throughout the family.
+The price includes a dependence on $s$ and the large threshold in
+\eqref{movinginput}. We do not assert a common subspace cover for
+arbitrary moving systems or give the locations of the intervals.
+
+\subsection*{Proof strategy}
+In the approach of Evertse and Schlickewei \cite{ES} and Evertse
+and Ferretti \EF, a gap after the $k$th successive infimum in
+dimension $r$ produces a hyperplane in an exterior power of dimension
+$\binom r k$. We retain $p=r-k$ separate columns of length $r$.
+A minor of their matrix gives a gain at a distinguished finite place.
+We extract powers of that minor in a triangular basis. For
+nonvanishing we specialize $p-1$ columns and apply the hyperplane
+theorem of \eff{Proposition 12.1} in dimension $r$.
+The fixed case controls all places by conditions on the first $j$
+rows before passage to a quotient. In the moving case we sum
+variance estimates and height costs over the actual systems used.
+The two arguments share the same matrix construction.
+The hyperplane nonvanishing result itself is an input
+\cite[Lemmas 24 and 26]{Ev96}. The point of the specialization in
+Section~\ref{specialization} is to use that result after imposing
+conditions on rectangular matrices, with the original row dimension
+in the height and degree requirements.
+
+\subsection*{Scope of the Lean supplement}
+The accompanying Lean~4 files treat exponent arrays in the
+triangular change of basis \eqref{adapt}, counts of weak compositions,
+a discrete proof of the final lower bound in \eqref{meanminor},
+and the index inequality behind \eqref{gain} for integer weights.
+The construction of the auxiliary polynomial, the local height
+estimates and the nonvanishing argument remain paper proofs.
+No main theorem is formalized in the supplement.
+
+\section{The fixed quotient and its initial segments}\label{quotient}
+Keep the data of Theorem~\ref{fixed} and write $H=H_L$,
+$r=n-\dim T$. At each $v$ order the forms so that the $c_{iv}$
+are nondecreasing, breaking ties once and for all. Keep a row when
+it increases the rank of the restrictions to $T$. Denote the kept
+indices by $I_v$ and the remaining ones by $J_v$. This greedy rule
+minimizes the weight, since every prefix contains the largest possible
+number of independent restrictions. For $i\in J_v$ subtract from
+$L_{iv}$ a linear combination of the earlier kept rows so that
+$\widetilde L_{iv}$ vanishes on $T$. Leave the kept rows unchanged.
+
+Choose a finite $v_0$ of zero weights and use the resulting basis
+there as coordinates, putting the $J_{v_0}$ rows first. This
+simultaneous change of variables preserves $H$ and $\Delta_L$ by
+the product formula and transports the exceptional space and points
+by \eff{Lemma 7.3}. The elimination commutes with this change.
+The quotient map $\pi$ to the first $r$ coordinates has kernel $T$.
+Identify its dual with $T^\perp$ and write
+\begin{equation}\label{quotdata}
+ L''_{iv}\circ\pi=\widetilde L_{iv}\quad(i\in J_v),\quad
+ \theta_v=r^{-1}\sum_{i\in J_v}c_{iv},\quad
+ d_{iv}=\frac rn(c_{iv}-\theta_v),\quad Q'=Q^{n/r}.
+\end{equation}
+The quotient has the coordinate basis at $v_0$, up to permutation.
+The ordered original bases number at most $R^n$, and each determines
+the eliminated rows. Thus we may use
+\begin{equation}\label{quoth}
+ R'=nR^n,\qquad H'=H_{L''}\le(2nH)^{(8R)^n}.
+\end{equation}
+For the height estimate extend each quotient determinant by the last
+$n-r$ coordinate rows at $v_0$, then use \eff{Lemma 18.2, (18.6)}.
+We also use the companion estimate
+\begin{equation}\label{tilde}
+ H_{\widetilde L,c,Q}(x)\le (2H)^{(8R)^n}H_{L,c,Q}(x)
+ \qquad(Q\ge1)
+\end{equation}
+from \eff{(18.5)}. These bounds use the height estimate for the
+exceptional space in \eff{Proposition 17.5 and Lemma 18.1}.
+For $T=0$ the elimination is empty, and both estimates follow directly.
+
+We have $\sum_v\theta_v=-\wt(T)/r\le0$. Moreover
+$-r\theta_v=\sum_{i\in I_v}c_{iv}\le(n-r)\gamma_v$, whence
+$\max_{i\in J_v}d_{iv}\le\gamma_v$ and $\sum_{i\in J_v}d_{iv}=0$.
+For $U$ in the quotient with inverse image $W$,
+\[
+ \wt_{L'',d}(U)
+ =\frac rn\left(\wt(W)-\frac{\wt(T)}r(n-\dim W)\right)\le0.
+\]
+Indeed, in each initial segment of rows the rank on $W$ is the rank
+on $T$ plus the rank of the eliminated rows on $U$. This follows
+by restriction to $T$ and independence of the kept restrictions.
+The greedy formula then gives the identity before centering and scaling,
+as in \eff{Lemma 16.2(ii)}. Maximality of $T$ gives the inequality,
+with equality for the full quotient. Thus for $r\ge2$ we have
+precisely the semistable hypotheses \eff{(8.1)--(8.9)}.
+
+For $x\in S_Q\setminus T$ and $Q>(2H)^{200(8R)^n/\delta}$,
+the nonzero point $\pi x$ satisfies
+\begin{align}
+ H_{L'',d,Q'}(\pi x)
+ &\le Q^{\sum_v\theta_v}H_{\widetilde L,c,Q}(x)
+ \le (2H)^{(8R)^n}\Delta_L^{1/n}Q^{-\delta}\nonumber\\
+ &\le Q^{-0.99\delta}=(Q')^{-\delta'},\qquad
+ \delta'=\frac{99r\delta}{100n} .\label{quotdecay}
+\end{align}
+Here the restricted maximum at every place is at most the full one,
+and $\Delta_L\le H$. This keeps the factor $r$ on changing parameters
+in the proof of \eff{Proposition 18.5, p.~585}. The weaker exponent
+in its stated conclusion (18.19) would lose this factor.
+
+For $1\le j<n$ define the initial subspace
+\begin{equation}\label{prefix}
+ P_{jv}=\Span(L_{1v},\ldots,L_{jv})\cap T^\perp
+       =\Span\{L''_{iv}:i\le j,\ i\in J_v\}.
+\end{equation}
+Elimination uses earlier rows only, and a linear combination of the
+new rows vanishing on $T$ has zero coefficients on the kept rows.
+This proves \eqref{prefix}. In particular
+$\ell_{jv}=\dim P_{jv}=|J_v\cap[1,j]|\le\min(j,r)$.
+For fixed $j$ there are at most $R^j$ possibilities, because only
+$j$ original rows and the same annihilator enter. This observation
+will allow a condition indexed by $j$ to have an exponentially
+decreasing cost in $j$.
+
+\section{A common semistable construction}\label{matrix}
+We set up two applications, called F and M below. Use $r$ for the
+dimension in the semistable argument, $\Rr$ for the available bound
+on the number of forms in any one system, and $\dd$ for the decay
+exponent. In both cases set
+\begin{equation}\label{shared}
+ \DD=(100\Rr r)^{10r},\qquad
+ \Phi=\DD^{10}\omega^{100m},\qquad B=\ceil{100r^2/\tau}.
+\end{equation}
+The separate parameter choices are as follows.
+\begin{itemize}
+\item In F assume $r\ge2$ in Section~\ref{quotient}. Use the same
+quotient at every parameter, $\Rr=R'$, $\dd=\delta'$, and take
+\begin{equation}\label{fparams}
+ \eps=\dd/(10^6r^3),\quad \tau=\eps/r,\quad
+ m=\ceil{10^4r\eps^{-2}\log(3R)},\quad \omega=100m^2/\tau .
+\end{equation}
+Only the original $R$ enters $m$. In the common argument $Q_h$ denotes
+a value of the quotient parameter $Q'$.
+\item In M put $r=n$, $\Rr=R$, $\dd=\delta$ and take $m,\tau,\omega$
+from Theorem~\ref{moving}. Then \eqref{shared} gives its $\Phi$.
+\end{itemize}
+Thus $\tau=\dd/(10^6r^4)$ in both applications. The letter $\eps$
+is reserved for the larger tolerance of the coefficient conditions in F.
+
+Suppose we have $m$ parameters and corresponding systems $(L_h,c_h)$
+each with a nonzero algebraic point of twisted height at most
+$Q_h^{-\dd}$, and
+\begin{equation}\label{separated}
+ q_h=\log Q_h\ge\Phi\ell_h,\qquad
+ \ell_h=\log(2H_{L_h}),\qquad q_{h+1}\ge(\omega/2)q_h\quad(h<m).
+\end{equation}
+In F the weights $c_h$ in this notation are $d$ in \eqref{quotdata}.
+We prove that \eqref{separated} is impossible. In M we may choose a
+common finite $v_0\notin S$ where all the finitely many candidate
+matrices in the selected systems and their inverses are integral.
+Replace the basis there by the coordinate basis for every system.
+The local maximum norm is unchanged over every extension, and the
+weights there vanish. The coordinates were already present in each
+system, so its form count and determinant height cannot increase.
+Retain the original $\ell_h$ as an upper bound. In F use $v_0$
+from the quotient construction.
+
+\subsection*{Finding a gap and a large Pl\"ucker height}
+Omit $h$ temporarily and use $Q,q,\ell,L,c$ for one such system.
+The $i$th successive infimum $\lambda_i$ is the infimum of the
+thresholds at which the algebraic points of twisted height at most
+that threshold span dimension at least $i$. By \eff{Lemma 7.1, (7.4)
+and Proposition 9.2, (9.2)}, writing $H=H_L$ locally,
+\[
+ \frac{Q^{-1}}{rH^{\Rr^r}}\le\lambda_1\le Q^{-\dd},\qquad
+ r^{-r/2}H^{-\Rr^r}\le\prod_i\lambda_i\le2^{r(r-1)/2}H.
+\]
+Thus for $a_i=q^{-1}\log\lambda_i$,
+\begin{equation}\label{ai}
+ -1-\tau\le a_1\le-\dd,\qquad
+ \left|\sum_i a_i\right|\le\tau,\qquad a_r>0,\qquad |a_i|\le2r .
+\end{equation}
+Indeed $\log r+r^2\log2+r\log r+\Rr^r\ell\le\DD\ell\le\tau q$.
+The last two conclusions follow from the ordering, the first
+inequality and the bound on the sum.
+
+Use $M=1$ in F and $M=\max(1,\max_i|a_i|)$ in M.
+The range $a_r-a_1$ is at least $\dd M$, since it is at least
+$M$ when $M>1$. Choose $1\le k<r$ and set $p,\lambda$ by
+\begin{equation}\label{gap}
+ a_{k+1}-a_k\ge\dd M/(r-1),\qquad p=r-k,\qquad
+ \lambda=\dd M/(2r).
+\end{equation}
+The last symbol denotes a gain and has no subscript.
+The span $U$ at any threshold strictly between $\lambda_k$ and
+$\lambda_{k+1}$ has dimension $k$ and is defined over $K$
+by \eff{Lemma 9.1}. We claim
+\begin{equation}\label{plucker}
+ \log H_2(U)\ge \dd M q/(3\Rr^r).
+\end{equation}
+
+Choose independent $g_i\in U$ of heights at most $2\lambda_i$ for
+$i\le k$, using thresholds below $\lambda_{k+1}$ arbitrarily close
+to the individual infima. At each $v$ let $\theta_v^*$ be the
+determinant obtained by evaluating a minimizing set of restricted
+rows on these vectors. Over a common field of definition the
+determinant expansion and $\wt(U)\le0$ give
+\begin{align*}
+ \prod_v\prod_{w\mid v}\nn{\theta_v^*}_w
+ &\le 2^k k!\prod_{i\le k}\lambda_i\\
+ &\le 2^k k!(2^{r(r-1)/2}H)^{k/r}
+ Q^{-k(r-k)\dd M/(r(r-1))}\le Q^{-\dd M/(2r)} .
+\end{align*}
+Indeed sum $a_j-a_i$ over $i\le k<j$ and use $k(r-k)\ge r-1$.
+The logarithm of the prefactor is at most $10r^2\ell\le\dd q/(2r)$.
+By \eff{Lemma 10.2, (10.2)} the product is at least
+$(\binom rk^{1/2}H H_2(U))^{-\Rr^k}$, since the coordinate rows
+are present. As $r\Rr^k\le\Rr^r$ and
+$\log(\binom rk^{1/2}H)\le2r\ell\le\dd q/(6\Rr^r)$,
+this proves \eqref{plucker}. This direct estimate avoids the
+extra threshold (9.3) of \eff{Lemma 10.3}.
+
+\subsection*{A basis with simultaneous row and column bounds}
+Apply \eff{Lemma 11.3, (11.1)--(11.7)}. The preliminary construction
+there assumes $Q\ge1$. Its approximation parameter $\xi>0$ can be
+taken so small that $(1+\xi)^2\lambda_i<\lambda_{i+1}$ at every strict
+gap and $(1+\xi)^{r+1}r2^{r^2}<3^{r^2}$. Take the approximating basis
+of (11.2) with individual heights at most $(1+\xi/2)\lambda_i$.
+Its first $k$ members span $U$. The lemma preserves these successive
+spans and gives an invertible matrix $V$, with first $k$ columns
+spanning $U$, and a row permutation $\Pi$ with
+\begin{align}
+ \nn{(L_v V)_{ij}}_w&\le r^{-s(w)}Q^{\rho_{wv}c_{iv}}
+       &&(w\mid v,\ v\ne v_0),\nonumber\\
+ \nn{(\Pi V)_{ij}}_w&\le
+ \left(3^{r^2}\min(\lambda_i,\lambda_j)\right)^{\rho_{wv_0}}
+       &&(w\mid v_0).\label{basis}
+\end{align}
+We take a common finite extension for the $m$ matrices. Local
+inequalities persist by raising both sides to the same relative
+local degree.
+
+Let $A'$ be any $r$ by $p$ integer matrix with entries of absolute
+value at most $rB^2$ and singular bottom $p$ by $p$ submatrix.
+Put $Y=VA'$, $Z=\Pi Y$ and let $F(Z)$ be its bottom determinant.
+Then
+\begin{align}
+ \nn{(L_vY)_{ij}}_w&\le(rB^2)^{s(w)}Q^{\rho_{wv}c_{iv}}
+ &&(v\ne v_0),\nonumber\\
+ \nn{Z_{ij}}_w&\le(3^{r^2}Q^{a_i})^{\rho_{wv_0}}
+ &&(w\mid v_0),\nonumber\\
+ \nn{F(Z)}_w&\le(3^{r^2p}Q^{\sum_{i>k}a_i-\lambda})^{\rho_{wv_0}}
+ &&(w\mid v_0).\label{gain}
+\end{align}
+In Cauchy--Binet, the term using exactly the last $p$ columns of
+$\Pi V$ vanishes by the condition on $A'$. Every other column set
+loses at least $a_{k+1}-a_k$ in its sum of exponents by
+\eqref{basis}. The place is finite, so the expansion introduces
+no term count. This proves the determinant gain in \eqref{gain}.
+
+\subsection*{Multidegrees}
+Restore the subscript $h$. With a sufficiently large real $A$ put
+\[
+ s_h=\ceil{A/(q_hM_h)},\qquad
+ \beta_h=q_hs_h M_h/A,\qquad
+ N=\sum_h s_h,\qquad \mathcal B=\sum_h s_h\ell_h .
+\]
+Writing $C_K=|\operatorname{disc}K|^{1/(2[K:\mathbb Q])}$, we have
+\begin{equation}\label{degrees}
+ \begin{gathered}
+ s_h\ge10^4r^4,\qquad 1\le\beta_h\le1+\tau,\qquad \log C_K\le N,\\
+ s_h/s_{h+1}\ge\omega/(4r(1+\tau))\ \text{in M},\qquad
+ s_h/s_{h+1}\ge\omega/(2(1+\tau))\ \text{in F},\\
+ s_h/s_{h+1}\ge4m^2/\tau\quad(h<m),\qquad
+ N\log2\le\mathcal B\le 2mA/\Phi .
+ \end{gathered}
+\end{equation}
+The first line follows by enlarging $A$. For the second use
+\eqref{separated} and $1\le M_h\le2r$ in M. The last upper bound
+sums $s_h\ell_h\le2A/\Phi$ separately for each $h$.
+
+Now let $Y_h$ be matrices of variables of size $r$ by $p_h$.
+Consider polynomials over $K$ homogeneous of degree $s_h$ in
+\emph{each column} of $Y_h$. Their dimension is
+\[
+ \vol=\prod_h\binom{s_h+r-1}{r-1}^{p_h}\le r^{rN}.
+\]
+
+\section{Coefficient conditions}
+At $v\ne v_0$ use the product basis of ordinary monomials in the
+entries of $Z_h=L_{hv}Y_h$. At $v_0$ take $Z_h=\Pi_hY_h$ and replace
+each monomial in one block by
+\begin{equation}\label{adapt}
+ Z_h^{\alpha_h}\frac{F_h(Z_h)^{b_h}}{
+  \left(\prod_{t=1}^{p_h}(Z_h)_{k_h+t,t}\right)^{b_h}},\qquad
+ b_h=\min_t(\alpha_h)_{k_h+t,t}.
+\end{equation}
+This is a polynomial. Each off-diagonal term of the determinant has
+fewer diagonal factors, so the change is integral unitriangular in
+the total number of diagonal variables, counted with multiplicity.
+It preserves the row degrees $u_{hi}$ and all column degrees.
+In reverse, extract one diagonal product, write it as the determinant
+minus its other terms, and retain any determinant already extracted.
+The diagonal count in the remaining monomial falls at every step.
+There are at most $(p_h!)^{p_hs_h}$ terms with multiplicity in this
+inverse expansion for one block.
+
+For a uniform index among the $\vol$ indices, the columns are
+independent uniform weak compositions. For one column $z$ of total
+degree $s$ in $r$ rows, and real numbers $t_i$ of mean $\bar t$,
+\begin{equation}\label{variance}
+ \E z_i=s/r,\qquad
+ \Var\left(\sum_i t_i z_i/s\right)
+ =\frac{r+s}{s(r+1)}\,\frac1r\sum_i(t_i-\bar t)^2
+ \le\frac{2}{r^2}\sum_i(t_i-\bar t)^2\quad(s\ge r).
+\end{equation}
+Indeed, for $i\ne j$ the two expectations
+$\E[z_i(z_i-1)]$ and $2\E[z_i z_j]$ both equal
+$2s(s-1)/(r(r+1))$, by taking the coefficient of $x^s$ in
+$2x^2(1-x)^{-r-2}$ and dividing by the number of compositions.
+Expansion of the variance gives the formula.
+For the minimum in \eqref{adapt}, removing $l$ copies of the designated
+entry from each column gives, with $p=p_h$ and $s=s_h$,
+\begin{align}
+ \Pr(b_h\ge l)&=\left(\prod_{i=1}^{r-1}(1-l/(s+i))\right)^p
+ \ge(1-l/s)^{p(r-1)}\quad(1\le l\le s),\nonumber\\
+ \E(b_h/s)&\ge \frac1{p(r-1)+1}-\frac1s\ge\frac1{2r^2}.
+ \label{meanminor}
+\end{align}
+Here a decreasing function's right Riemann sum differs from its
+integral by at most $1/s$ in this case.
+
+We use the following form of Bernstein's inequality. For independent
+centered variables $Z_h^*$ with $|Z_h^*|\le b$ and total variance at
+most $V>0$,
+\begin{equation}\label{bern}
+ \Pr\left(\sum_h Z_h^*\ge t\right)\le
+ \exp\left(-t^2/(2(V+bt/3))\right)\qquad(t>0).
+\end{equation}
+Indeed $l!\ge2\cdot3^{l-2}$ for $l\ge2$ bounds the moment generating
+function of each variable at $0<z<3/b$ by
+$\exp(z^2\E[(Z_h^*)^2]/(2(1-zb/3)))$. Multiply and apply Markov's
+inequality at $z=t/(V+bt/3)$. For zero variance the exceptional
+proportion is zero.
+
+In either application we shall impose $U<\vol/2$ linear conditions.
+For each place there will be an upper bound $U_v$ for the local
+exponent of every surviving basis term, meaning
+\begin{align}
+ \sum_h q_h\sum_i c_{hiv}u_{hi}&\le U_v&& (v\ne v_0),\nonumber\\
+ \sum_h q_h\left(\sum_i a_{hi}u_{hi}-\lambda_h b_h\right)
+ &\le U_{v_0}&& (v=v_0),\qquad
+ \sum_v U_v\le-10^4 r\tau Am .\label{budget}
+\end{align}
+Only finitely many $U_v$ are nonzero. The surviving indices may
+differ with the place.
+
+\subsection*{F. Conditions on subspaces of the quotient dual}
+For each distinct pair $(j,P)$ where $P=P_{jv}$ in \eqref{prefix},
+choose one actual quotient basis giving it, placing its $\ell=\dim P$
+rows spanning $P$ first. Let $D_h(P)$ be the total degree on those
+rows in block $h$. In this ordinary product basis require zero
+coefficients at indices with
+\begin{equation}\label{kill}
+ \sum_h(q_h/A)(D_h(P)-\ell p_hs_h/r)<-m\eps j/r .
+\end{equation}
+There are no such indices for $\ell=0,r$. The span of the retained
+monomials is independent of the basis adapted to $P$. In another
+such basis each factor from $P$ still lies in $P$, and each other
+factor can only add occurrences from $P$. Thus $D_h(P)$ can only
+increase in each term of the expansion, and $q_h$ is positive.
+Reverse the change to get equality of the spans. In particular all
+these conditions hold at once in the actual ordinary basis of any
+one place for its corresponding initial subspaces.
+
+Write $D_h(P_{jv})=\sum_{i\in J_v,\ i\le j}u_{hi}$ using the original
+indices. Since $\sum_{i\in J_v}(u_{hi}-p_hs_h/r)=0$, partial
+summation gives, at any ordinary place, with $c_{iv}$ now denoting
+the original weights,
+\begin{align*}
+ \sum_h q_h\sum_{i\in J_v}d_{iv}u_{hi}
+ &=-\frac rn\sum_{j<n}(c_{j+1,v}-c_{jv})
+     \sum_h q_h\left(D_h(P_{jv})-\ell_{jv}p_hs_h/r\right)\\
+ &\le\frac{Am\eps}{n}\sum_{j<n}j(c_{j+1,v}-c_{jv})
+ =Am\eps\gamma_v .
+\end{align*}
+The last equality uses $\sum_i c_{iv}=0$ in the original dimension.
+Use this last quantity as $U_v$ for $v\ne v_0$.
+
+For the proportion removed by \eqref{kill} put
+$X_h=(r/j)(q_h/A)(\ell p_hs_h/r-D_h(P))$. These variables are
+centered. Apply \eqref{variance} to the indicator of the first
+$\ell$ rows, and use $\beta_h\le2$ and $\ell\le j$, to get
+\[
+ \Var X_h\le (r/j)^2\,8p_h\ell/r^2\le8r/j,\qquad
+ |X_h|\le2r^2/j.
+\]
+This also works for $j>r$.
+
+At $v_0$ use \eqref{adapt} and set
+\[
+ Y_h^*=(q_h/A)\left(\sum_i a_{hi}u_{hi}-\lambda_h b_h\right).
+\]
+By \eqref{ai}, \eqref{gap} and \eqref{meanminor},
+$\E Y_h^*\le\beta_h(\tau-\dd/(4r^3))\le-249999\eps$.
+Since $a_{hi}\ge-1-\tau$, we have
+$\sum_i|a_{hi}|\le2r(1+\tau)+\tau\le3r$ and
+$\sum_i a_{hi}^2\le6r^2$. Applying \eqref{variance} over the $p_h$
+columns and bounding the variance of a difference by twice the sum
+of the variances gives
+\[
+ \Var Y_h^*\le 8(12p_h+1)\le100r,\qquad
+ |Y_h^*-\E Y_h^*|\le10r^2.
+\]
+The latter uses $|Y_h^*|\le2(2r^2+1)$.
+Remove indices for which $\sum_h(Y_h^*-\E Y_h^*)\ge m\eps$.
+Thus $U_{v_0}=-249998Am\eps$ works. The ordinary places cost at
+most $Am\eps$ altogether, proving \eqref{budget} for F.
+
+In either removal take variance bound $100r/j$ per block and absolute
+bound $10r^2/j$ in \eqref{bern}, with $j=1$ at $v_0$.
+Since $r\eps<1$, the fraction is at most
+$\exp(-m\eps^2 j/(256r))\le(3R)^{-16j}$. Summing counts in their
+respective bases gives
+\[
+ U/\vol\le(3R)^{-16}+\sum_{j=1}^{n-1}R^j(3R)^{-16j}<1/2 .
+\]
+No independence between bases is needed. In particular the factor
+$R^j$ is paid for using the original forms even when the quotient
+has many more rows globally.
+
+\subsection*{M. Variances at the individual places}
+For each block and place put
+\[
+ X_{hv}=\frac{q_h}{A}
+ \begin{cases}
+  \sum_i c_{hiv}u_{hi} & v\ne v_0,\\
+  \sum_i a_{hi}u_{hi}-\lambda_h b_h & v=v_0 .
+ \end{cases}
+\]
+At ordinary places these have mean zero, and
+\[
+ \E X_{h v_0}\le
+ \beta_h\left(\frac{p_h\tau}{rM_h}-\frac{\dd}{4r^3}\right)
+ \le-\dd/(5r^3).
+\]
+By \eqref{variance} the ordinary variance is at most
+$(8/r)\sum_i c_{hiv}^2$. At $v_0$ use $|a_{hi}/M_h|\le1$ and
+$0\le\lambda_h b_h/(M_hs_h)\le1$. The same difference bound as
+in F gives variance at most $2^2\cdot2(2+1)=24$.
+Writing $V_v=\sum_h\Var X_{hv}$, we get
+\[
+ \sum_v V_v\le32\kappa m,\qquad |X_{hv}-\E X_{hv}|\le8r^2 .
+\]
+For the second bound use $|c_{hiv}|\le(r-1)\max_i c_{hiv}\le r$
+and the total degree in a block.
+
+At $v\in S\cup\{v_0\}$ remove coefficients in that place's basis when
+\[
+ \sum_h(X_{hv}-\E X_{hv})\ge T_v,\qquad
+ T_v=2\sqrt{V_v u}+8r^2u .
+\]
+By \eqref{bern} the proportion is at most $e^{-u}$ at each such
+place, giving $U/\vol\le(s+1)e^{-u}=1/4$. Set $T_v=0$ elsewhere.
+Cauchy--Schwarz and the choice of $m$ give
+\[
+ \sum_v T_v\le16\sqrt{s\kappa m u}+16sr^2u\le m\dd/(100r^3).
+\]
+Consequently $U_v=A(\sum_h\E X_{hv}+T_v)$ gives
+$\sum_v U_v\le-19Am\dd/(100r^3)$, which proves \eqref{budget}.
+In particular a common envelope for different systems has not been
+used.
+
+\section{Height costs and vanishing}
+For system $h$ let $J_{hv}$ be the maximum at $v$ of the absolute
+values of 1, all entries of all rows, and all entries of the inverses
+of all invertible matrices of $r$ of these rows. Completing a minor
+with coordinate rows bounds it by $H_{L_hv}$. If $d_{hv}$ is the
+smallest norm of a nonzero full determinant, the cofactor formula
+gives $J_{hv}\le H_{L_hv}/d_{hv}$, since the determinant 1 is present.
+There are at most $\Rr^r$ nonzero determinants up to sign.
+Taking their product and using the product formula, as in
+\eff{(7.3)}, gives
+\begin{equation}\label{cost}
+ \prod_v J_{hv}\le H_{L_h}^{\Rr^r},\qquad
+ \prod_v\prod_h J_{hv}^{rs_h}\le\exp(r\Rr^r\mathcal B).
+\end{equation}
+In F one may use the same $J_{hv}$ from the quotient for every $h$.
+In M the sum $\mathcal B=\sum_h s_h\ell_h$ retains the degree of
+each individual system. Replacing it by $N\max_h\ell_h$ would charge
+a large degree for the height of an unrelated system.
+
+Consider a linear functional extracting a coefficient in any of the
+chosen product bases. Its local Euclidean or maximum norm is bounded
+at \emph{every} $v$, independently of the place that supplied the basis,
+by
+\begin{equation}\label{functional}
+ (\vol B_1)^{s(v)}\prod_h J_{hv}^{rs_h},\qquad
+ B_1=(r\,r!)^{rN}.
+\end{equation}
+Indeed the inverse substitutions for the ordinary bases involve
+at most $r^{rN}$ terms per monomial and at most $p_hs_h$ matrix
+entries from system $h$. For \eqref{adapt} we use a permutation and
+the inverse expansion already counted, with at most $(r!)^{rN}$
+terms. At infinity bound the Euclidean norm by the sum over all
+$\vol$ coefficients. At finite places use the maximum. The
+subspace conditions in F used actual quotient bases, so no auxiliary
+change to an arbitrary adapted basis enters this height.
+
+Each equation is a nonzero functional. For $0<U<\vol/2$ apply
+the Bombieri--Vaaler form of Siegel's lemma in \eff{Lemma 13.1,
+(13.1)--(13.2)} to these $U$ equations in $\vol$ unknowns over $K$.
+It gives a nonzero polynomial $f$ satisfying all of them, with
+\[
+ H_2(f)\le\vol^{1/2}C_K
+ \left(\vol B_1\exp(r\Rr^r\mathcal B)\right)^{U/(\vol-U)}.
+\]
+If $U=0$ take one ordinary coordinate monomial. Let $C_v'$ be the
+maximum norm of the coefficients of $f$ in the actual product basis
+at $v$. Applying \eqref{functional} locally to the chosen coefficient
+vector gives
+\begin{align}
+ \log H_2(f)&\le\DD\mathcal B,\nonumber\\
+ \prod_v C_v'&\le H_2(f)\vol B_1\exp(r\Rr^r\mathcal B)
+               \le\exp(2\DD\mathcal B).\label{fh}
+\end{align}
+Here $\log\vol\le rN\log r$, $\log B_1\le2r^3N$, $\log C_K\le N$,
+and $\mathcal B\ge N\log2$. The basis attaining the local maximum
+can vary. Finitely many product bases suffice for the chosen $m$
+systems, so the quantities in the product are 1 almost everywhere.
+
+\begin{lemma}\label{vanish}
+For any matrices $Y_h=V_h A'_h$ as in \eqref{gain}, all Hasse
+derivatives
+\[
+ z=f^{[\nu]}(Y)=[X^\nu]f(Y+X),\qquad
+ \sum_h t_h/s_h\le4m\tau,\quad t_h=|\nu_h|,
+\]
+are zero. Here $t_h$ is the total order in all columns of block $h$.
+\end{lemma}
+\begin{proof}
+At $v\ne v_0$ put $g_{hv}=\max_i|c_{hiv}|$. A differentiated
+factor loses at most $q_hg_{hv}$ of exponent and introduces a
+coefficient bounded by $J_{hv}$. There are at most $r+1$ choices
+per factor including the constant term. From \eqref{gain} and
+\eqref{budget}, for $w\mid v$ we have
+\begin{align*}
+ \nn z_w&\le
+ \left(\vol ((r+1)r B^2)^{rN}\right)^{s(w)}\\
+ &\quad{}\times\left(C_v'\prod_h J_{hv}^{rs_h}
+ \exp\left(U_v+\sum_h q_ht_hg_{hv}\right)\right)^{\rho_{wv}} .
+\end{align*}
+At $v_0$ keep every determinant containing no increment and expand
+only those containing an increment. Every permutation term has the
+same row degrees. At most $t_h$ determinants lose their gain in
+block $h$, and the increments are just permuted entries. Thus
+\[
+ \nn z_w\le
+ \left(C_{v_0}'3^{r^3 N}\exp\left(U_{v_0}+
+ \sum_h q_ht_h(\max_i|a_{hi}|+\lambda_h)\right)\right)^{\rho_{wv_0}} .
+\]
+For each $h$, $\sum_{v\ne v_0}g_{hv}\le r$ by normalization.
+In F use $\max_i|a_{hi}|\le2r$ and $\lambda_h\le1$ to bound the
+total loss by $(3r+1)\sum_h q_ht_h\le28rAm\tau$.
+In M it is at most
+$\sum_h q_ht_h(r+2M_h)\le2A(r+2)\sum_h t_h/s_h\le16rAm\tau$.
+The remaining logarithmic cost, by \eqref{cost} and \eqref{fh}, is
+at most
+\begin{align*}
+ &2\DD\mathcal B+r\Rr^r\mathcal B+\log\vol
+    +rN\log((r+1)rB^2)+r^3N\log3\\
+ &\hspace{1cm}\le10\DD\omega\mathcal B
+ \le20\DD\omega m A/\Phi\le Am\tau .
+\end{align*}
+Here $rB\le\omega$ follows from $m^2\ge2r^3$ in both choices.
+Summing the local degrees above each place and using \eqref{budget}
+now gives a product strictly less than 1, impossible for $z\ne0$.
+\end{proof}
+
+\section{Specialization and nonvanishing}\label{specialization}
+We give the steps that permit the use of a hyperplane result in
+dimension $r$ despite the $p_h$ columns in each block. First observe
+that for every $h$,
+\begin{equation}\label{big}
+ H_2(U_h)^{s_h}>
+ \left(\exp((rB)^{10}N)H_2(f)\right)^{(rB)^{10}(4m^2/\tau)^m}.
+\end{equation}
+The logarithm of the left side is at least $\dd A/(3\Rr^r)$ by
+\eqref{plucker} and \eqref{degrees}. The factor $M_h$ cancels.
+By \eqref{fh} the logarithm on the right is bounded by
+\[
+ (\omega^{10}N+\DD\mathcal B)\omega^{10+m}
+ \le3\DD\mathcal B\omega^{20+m}
+ \le\frac{6mA}{\DD^9\omega^{99m-20}}<\frac{\dd A}{3\Rr^r}.
+\]
+The last inequality uses $\DD\ge100\Rr^r$, $\omega\ge100m/\dd$
+and $m\ge2$.
+
+\begin{lemma}[Grid with an excluded zero set]\label{grid}
+Let $P,G$ be nonzero polynomials in one block over a field of
+characteristic zero, of total degrees at most $2rs_h$ and $2r$.
+Some point of the integer cube $[-B,B]$ in this block has $G\ne0$
+and a nonzero Hasse derivative of $P$ of total order at most $\tau s_h$.
+Other variables may belong to the coefficient field.
+\end{lemma}
+\begin{proof}
+The average order of vanishing of a nonzero polynomial of degree $d$
+on a Cartesian power of a set of size $b$ is at most $d/b$.
+In one variable this is the root count with multiplicities.
+For induction let the last variable have degree $e$, and fix the
+other coordinates. If the leading coefficient has order $l$ there,
+take a Hasse derivative of order $l$ in those coordinates retaining
+a nonzero leading coefficient. The order of the original polynomial
+at the full point is at most $l$ plus the order of this univariate
+polynomial at the last coordinate, by the Taylor expansion.
+Average and apply induction to the leading coefficient of degree at
+most $d-e$. This proves the assertion. The two excluded fractions
+sum to at most $(2r/\tau+2r)/(2B+1)<1$.
+\end{proof}
+
+\parhead{Avoiding small normals}
+The annihilator $U_h^\perp$ has dimension $p_h$ and the same
+$H_2$ as $U_h$, by complementary minors. Let $D_h$ be the span
+in it of all nonzero forms of height strictly less than
+$H_2(U_h)^{1/p_h}$. Then $\dim D_h<p_h$. Otherwise $p_h$
+independent such forms have exterior product of height below
+$H_2(U_h)$, by the local Euclidean volume inequality and the finite
+maximum norm bound. Choose $y_h\in D_h^\perp\setminus U_h$.
+With a basis of $U_h$, the first $p_h-1$ variable columns of $Y_h$
+and $y_h$ make a square matrix whose determinant is a nonzero
+polynomial in those columns.
+
+Apply Lemma~\ref{grid} to these columns with this determinant as
+$G$. Work successively over the rational function field of the
+untreated variables. At each step we obtain a nonzero polynomial
+after a derivative of order at most $\tau s_h$ in the indicated columns
+and an integer specialization of size at most $B$. The specialized
+columns and $U_h$ span a hyperplane $W_h$ excluding $y_h$. Its
+normal is in $U_h^\perp\setminus D_h$, hence
+\begin{equation}\label{normal}
+ H_2(W_h)\ge H_2(U_h)^{1/p_h}.
+\end{equation}
+For $p_h=1$ take $W_h=U_h$ with no specialization.
+
+The nonzero polynomial $f'$ in the last columns remains homogeneous
+of degree $s_h$ there. With $N_*=\sum_h p_hs_h\le rN$ we have
+\begin{equation}\label{fp}
+ H_2(f')\le(2B)^{N_*-N}r^{N_*/2}H_2(f).
+\end{equation}
+At finite places integer substitution and binomial coefficients
+do not increase the maximum norm. At infinity bound the sum of
+absolute values of the original coefficients by $r^{N_*/2}$ times
+their Euclidean norm, since there are at most $r^{N_*}$ monomials.
+Each unit of degree in the treated columns costs at most $2B$ after
+the binomial expansion and specialization.
+
+\parhead{The hyperplane theorem}
+For precision, the form of \eff{Proposition 12.1, (12.3)--(12.6)}
+we use has $m,r\ge2$, $0<\theta\le1$, positive integral degrees
+$s_h$, and $r/\theta$ integral. For a nonzero polynomial in $m$
+blocks of $r$ variables over $\Qb$, homogeneous of respective degrees
+$s_h$, and hyperplanes $W_h$ over $\Qb$, it requires
+\begin{equation}\label{efinput}
+ \frac{s_h}{s_{h+1}}\ge\frac{2m^2}{\theta}\quad(h<m),\qquad
+ H_2(W_h)^{s_h}\ge(e^N H_2(f'))^{(r-1)(3m^2/\theta)^m}
+ \quad(1\le h\le m).
+\end{equation}
+Take in each $W_h$ any basis and its grid of linear combinations
+with integer coefficients of absolute value at most $r/\theta$.
+The conclusion gives nonzero points in these respective grids and
+a Hasse derivative of $f'$ nonzero at their tuple, of orders $i_h$
+in the blocks satisfying $\sum_h i_h/s_h\le2m\theta$.
+This is the Roth-type input going back to \cite[Lemma 26]{Ev96}
+and the product theorem of Faltings \cite{Faltings}.
+
+Set $\theta=r/\ceil{r/\tau}$. Then $0<\theta\le\tau\le1/2$,
+$r/\theta$ is integral and $\tau/\theta\le5/4$.
+The ratio condition follows from \eqref{degrees}. For the height
+condition, $p_h(r-1)\le(rB)^{10}$,
+$1+r\log(2B)+(r/2)\log r\le(rB)^{10}$ and $3/\theta<4/\tau$.
+Thus \eqref{big}, \eqref{normal} and \eqref{fp} imply
+\eqref{efinput}. The derivatives in the leading and last columns
+involve disjoint variables. Together they give a derivative $f^{[\nu]}$
+of weight $\sum_h|\nu_h|/s_h\le3m\tau$ nonzero at a point whose
+columns in each block all lie in $W_h$.
+
+\parhead{Returning to the integer matrices}
+Under $V_h^{-1}$ the space $U_h$ becomes the first $k_h$ coordinate
+space. Since $W_h$ contains it, the bottom $p_h$ rows of the
+transformed point have rank at most $p_h-1$. A matrix of that rank
+factors through a space of dimension $p_h-1$. Hence substituting
+\begin{equation}\label{param}
+ Y_h=V_h\begin{pmatrix}C_h\\ D'_h E'_h\end{pmatrix},
+ \qquad
+ \begin{array}{ll}
+ C_h& k_h\times p_h,\\
+ D'_h& p_h\times(p_h-1),\\
+ E'_h& (p_h-1)\times p_h
+ \end{array}
+\end{equation}
+in $f^{[\nu]}$ gives a nonzero polynomial in the indicated independent
+parameters. For $p_h=1$ the bottom product is zero. Each block has
+degree at most $2p_hs_h$. Apply Lemma~\ref{grid} again with $G=1$
+one block at a time. At integer parameters of absolute value at most
+$B$ a Taylor coefficient is nonzero with additional order at most
+$\tau s_h$ per block. Each increment in \eqref{param} involves only
+its own block and has zero constant term. Thus this coefficient can
+only use additional Hasse derivatives in the original matrix entries
+of order at most $\tau s_h$ per block. A repeated Hasse derivative
+is a binomial multiple of the derivative of the summed index.
+We obtain a nonzero derivative of $f$ of weight at most $4m\tau$.
+The matrix multiplying $V_h$ in \eqref{param} now has integer
+entries bounded by $rB^2$, and singular bottom minor. This contradicts
+Lemma~\ref{vanish}.
+
+\parhead{Intervals}
+We have excluded \eqref{separated}. Take the infimum $b$ of the
+remaining admissible logarithms and remove $[b,\omega b]$ while
+there are any. At each stage there is an actual logarithm in
+$[b,2b)$, whether or not the infimum is attained. If there were
+$m$ stages these choices would satisfy \eqref{separated}. This gives
+at most $m-1$ closed intervals $[A,A^\omega]$ on exponentiating.
+In M this proves Theorem~\ref{moving}. In F it applies to the quotient
+for $Q'\ge (2H')^\Phi$.
+
+\section{Restoring the fixed threshold}\label{restore}
+For an explicit count independent of the quotient dimension put
+\begin{align}
+ R'&=nR^n,\qquad \eps_n=\frac{99\delta}{100\cdot10^6 n^3},
+ \qquad \tau_n=\eps_n/n,\nonumber\\
+ M_0&=\ceil{10^4 n\eps_n^{-2}L_0},\qquad W_0=100M_0^2/\tau_n,\nonumber\\
+ F_*&=\frac{1000}{\delta}(8R)^{3n}(100R'n)^{100n}W_0^{100M_0},
+ \qquad C_*=(2nH_L)^{F_*}.\label{threshold}
+\end{align}
+In F the quantity $r\eps^{-2}$ is
+$10^{12}(100/99)^2 n^2r^5\delta^{-2}$ by \eqref{quotdecay}.
+Thus $m\le M_0$, $\tau\ge\tau_n$ and $\omega\le W_0$.
+For $Q\ge C_*$ the threshold of \eqref{quotdecay} holds strictly
+and, if $r\ge2$,
+\[
+ \Phi\log(2H')\le
+ 2(8R)^n\log(2nH_L)(100R'n)^{100n}W_0^{100M_0}
+ \le\log C_*\le\log Q'.
+\]
+Raising both endpoints of the quotient intervals to $r/n$ preserves
+their exponent. Intersect with $[C_*,\infty)$, discarding empty
+intervals and raising left endpoints to $C_*$ as necessary. Every
+remaining closed interval is contained in a half-open one of exponent
+$2W_0$ starting at its new left endpoint.
+
+If $r=1$ the quotient has zero weights and forms $\alpha_v X_1$,
+with $u\le R'$ distinct nonzero coefficients. The minimum local
+absolute value of these coefficients is bounded below by their
+product of absolute values divided by the $(u-1)$st power of their
+maximum. The product formula gives $H_{L'',0,Q'}(y)\ge(H')^{-(u-1)}$
+for nonzero $y$. For $Q\ge C_*$ this contradicts \eqref{quotdecay}
+by \eqref{quoth} and $0.99\delta F_*>R'(8R)^n$. This case does not
+use a hyperplane theorem in dimension one.
+
+Since $\log H_L\le R\log C_0$ and $\log(2n)\le2\log C_0$, we have
+$\log C_*/\log C_0\le(R+2)F_*$. For any $\Omega>1$ define
+\begin{equation}\label{J}
+ J(n,R,\delta;\Omega)=
+ \ceil{\frac{\log((R+2)F_*)}{\log\Omega}}+
+ M_0\ceil{\frac{\log(2W_0)}{\log\Omega}} .
+\end{equation}
+Starting at each left endpoint and taking successive $\Omega$th
+powers covers $[C_0,C_*)$ and all the later intervals by at most
+$J(n,R,\delta;\Omega)$ intervals $[A,A^\Omega)$ with $A\ge C_0$.
+The first term accounts for the entire initial range.
+
+By \eff{Proposition 4.2}, for $A\ge n^{1/\delta}$ all $S_Q$ with
+$A\le Q<A^{1+\delta/2}$ lie in a single proper space defined over $K$.
+For clarity, converting each such point to parameter $A$ gives twisted
+height strictly below $\Delta_L^{1/n} A^{-\delta/2}$ by
+\eqref{normalized} and the open upper endpoint. If the weights are
+all zero the strict bound follows directly. The span is Galois
+invariant. If $n$ independent such points existed, applying Hadamard's
+inequality at infinity and the maximum bound elsewhere to the matrix
+of their values at $A$ would give
+$\Delta_L<n^{n/2}\Delta_L A^{-n\delta/2}\le\Delta_L$
+by the product formula and the zero row-weight sums.
+Consequently explicit bounds for \eqref{fixedint} and \eqref{fixedcover}
+are respectively
+\[
+ J(n,R,\delta;\omega_0),\qquad 1+J(n,R,\delta;1+\delta/2),
+\]
+where the extra space is $T$. Finally
+\[
+ M_0\ll n^7\delta^{-2}L_0,\qquad \log(2W_0)\ll B_0,\qquad
+ \log((R+2)F_*)\ll n^2 L_0+M_0B_0\ll M_0B_0 .
+\]
+Here $\log R'=\log n+n\log R$. Thus $J\ll M_0(1+B_0/\log\Omega)$.
+Since $\log\omega_0\ge\log\log6>0$ and
+$\log(1+\delta/2)\ge\delta/3$, Theorem~\ref{fixed} follows.
+
+\section{Fixed simultaneous inequalities}
+
+\subsection*{Projective algebraic points}
+For $v$ in a nonempty finite set $S$ of places of $K$, fix extensions
+of the absolute values to $\Qb$ and bases $L_v$ with algebraic rows
+$L_{iv}$. Suppose there are at most $R$ distinct forms and
+$[K(L_{iv}):K]\le D$, where the field is generated by \emph{all}
+coefficients of the form. Their absolute heights with a 1 adjoined
+are at most $H^*$. Write $G_K=\operatorname{Gal}(\Qb/K)$.
+
+\begin{corollary}\label{projective}
+Fix $0<\epsilon\le1$ and $d_{iv}\le0$ with
+$\sum_{v\in S,i}d_{iv}=-n-\epsilon$. Take the nonzero $x\in\Qb^n$
+satisfying
+\begin{equation}\label{projectivesys}
+ \max_{\sigma\in G_K}\frac{\nn{L_{iv}(\sigma x)}_v}{\nn{\sigma x}_v}
+ \le \nn{\det L_v}_v^{1/n}H(x)^{d_{iv}}
+ \qquad(v\in S,\ 1\le i\le n).
+\end{equation}
+Put $P=RD$, $L_P=\log(3P)$,
+$C_1=\max\{(H^*)^{1/(3P)},n^{n/\epsilon}\}$ and
+$\omega_1=3n\epsilon^{-1}L_P$. For $H(x)\ge C_1$ the heights outside
+one proper subspace defined over $K$ lie in
+$O(n^9\epsilon^{-2}L_P)$ intervals $[A,A^{\omega_1})$, $A\ge C_1$.
+All solutions above this threshold lie in a union of
+\[
+ O\big(n^{10}\epsilon^{-3}L_P\log(3n\epsilon^{-1}L_P)\big)
+\]
+proper subspaces defined over $K$.
+\end{corollary}
+
+\begin{proof}
+We detail the reduction of \eff{Section 5, Lemma 5.1}.
+Take a finite Galois extension $K'/K$ containing the coefficients.
+At $w\mid v$ choose $\sigma_w\in\operatorname{Gal}(K'/K)$ with
+$\nn{a}_w=\nn{\sigma_w a}_v^{\rho_{wv}}$ on $K'$. Use
+$L'_{iw}=\sigma_w^{-1}L_{iv}$ (acting on coefficients) and
+\[
+ c'_{iw}=\rho_{wv}\frac n{n+\epsilon}(d_{iv}-\bar d_v),\quad
+ \bar d_v=n^{-1}\sum_i d_{iv},\quad
+ Q=H(x)^{1+\epsilon/n},\quad \delta_0=\epsilon/(n+\epsilon).
+\]
+Outside $S$ take coordinate forms and zero weights. The maximal
+weights sum to at most $-\frac n{n+\epsilon}\sum_{v\in S}\bar d_v=1$.
+The determinant product is $\Delta_{L'}=\prod_{v\in S}\nn{\det L_v}_v$.
+At any further extension place one can choose an embedding into the
+fixed algebraic closure at $v$ inducing that place and extending
+$\sigma_w$ on $K'$. This follows by extending the corresponding
+embedding of completions. Hence \eqref{projectivesys} applies to
+every conjugate of $x$ in the product. Multiplying gives
+\[
+ H_{L',c',Q}(\sigma x)\le
+ \Delta_{L'}^{1/n}H(x)^{1+\sum_v\bar d_v}
+ =\Delta_{L'}^{1/n}Q^{-\delta_0}\qquad(\sigma\in G_K).
+\]
+
+There are at most $P$ noncoordinate rows and $n$ coordinates.
+Hadamard's inequality and the finite maximum bound give
+$H_{L'}\le n^{n/2}(H^*)^P$ as in \eff{(5.10)}. Indeed at each
+place we can multiply the maxima with 1 adjoined over all distinct
+rows, regardless of which determinant attains the local maximum.
+Use the permitted larger row bound $R_0=6P^2$. Then
+\[
+ \frac{\log H_{L'}}{R_0}
+ \le \frac{n\log n}{12P^2}+\frac{\log H^*}{6P}\le\log C_1,\qquad
+ n^{1/\delta_0}\le C_1^{1+\epsilon/n}.
+\]
+For each covering space intersect all its $G_K$-conjugates.
+The result is defined over $K$ by descent and is proper. All conjugates
+of a given solution are in the same $S_Q$, hence in the same covering
+space, so this intersection retains the solution. Likewise, outside
+the intersection of the conjugates of the exceptional space at least
+one conjugate of $x$ is outside that space.
+
+Use \eqref{J} with $\Omega=\omega_1$ directly, intersect the
+intervals with $[C_1^{1+\epsilon/n},\infty)$ and take the
+$1/(1+\epsilon/n)$ power of their endpoints. We may extend the
+right endpoint to the indicated power of the new left endpoint.
+The two counts are at most
+\[
+ J(n,R_0,\delta_0;\omega_1),\qquad
+ 1+J(n,R_0,\delta_0;1+\delta_0/2).
+\]
+Since $\log(3R_0)\ll L_P$, $\delta_0^{-1}\le2n/\epsilon$ and
+$\log(3n\delta_0^{-1}\log(3R_0))\ll\log\omega_1$, the bounds follow.
+\end{proof}
+
+At the same threshold the respective bounds in
+\eff{Theorems 3.3 and 3.1} include the factor $4^n n^{14}$.
+The direct subdivision above avoids comparing $\omega_1$ with
+$\delta_0^{-1}\log(3R_0)$. For example at $n=P=2$, $\epsilon=1$,
+the latter is $3\log72>6\log6=\omega_1$.
+
+\begin{proof}[Proof of Theorem~\ref{large}]
+For each $v$ fix a $K$-embedding $\Qb\to\overline{K_v}$. Its image
+contains all roots of each polynomial over $K$, hence the local
+algebraic coefficients. For one form the compositum bound gives
+degree at most $D^n$, and taking products of individual local maxima
+with 1 adjoined gives height at most $(H_a^*)^n$. Thus $P=RD^n$
+bounds the number of conjugate forms, with $P=RD$ available under
+the joint field assumption. Set $R_0=6P^2$, $\delta_0=\delta/(n+\delta)$,
+$u=-\sum_{v\in S,i}c_{iv}\ge\delta$, and
+$\bar c_v=n^{-1}\sum_i c_{iv}$. Use the conjugate rows over $K'$
+as above, with
+\[
+ c'_{iw}=\rho_{wv}\frac n{n+u}(c_{iv}-\bar c_v),\qquad
+ Q=H_a(x)^{1+u/n}.
+\]
+Again take coordinate forms and zero weights away from $S$.
+The maximal weights sum to $\frac n{n+u}(1+u/n)=1$.
+Since $x\in K^n$ is integral away from $S$, the factors there
+are at most one. At places above $v\in S$ the local inequalities,
+after twisting, give at most $(C_v H_a(x)^{\bar c_v})^{\rho_{wv}}$.
+Consequently
+\[
+ H_{L',c',Q}(x)\le\left(\prod_{v\in S} C_v\right) H_a(x)^{-u/n}
+ \le \Delta_{L'}^{1/n}Q^{-\delta_0},
+\]
+as $u/(n+u)\ge\delta_0$. From $H_{L'}\le n^{n/2}(H_a^*)^{nP}$,
+\[
+ \frac{\log H_{L'}}{R_0}
+ \le\frac{n\log n}{12P^2}+\frac{n\log H_a^*}{6P}\le\log H_a(x),
+ \qquad n^{1/\delta_0}\le n^{2n/\delta}\le Q .
+\]
+The number of spaces is bounded by
+$1+J(n,R_0,\delta_0;1+\delta_0/2)$, and their intersections with
+$K^n$ are proper $K$-subspaces. The first estimate in
+\eqref{largecount} follows as for Corollary~\ref{projective}.
+For the second use $\log(3RD^n)\le n\log(3RD)$ and
+$\log n\le\log(3n\delta^{-1}\log(3RD))$.
+\end{proof}
+
+\section{An application to primitive integer sums}
+Here $K=\mathbb Q$ and $S$ consists of infinity and finitely many
+primes. Put $s=|S|$. For a nonzero integer $x$ let
+$\operatorname{rough}_S(x)=\prod_{v\in S}|x|_v$, the part of $|x|$
+left after removing all prime factors in $S$.
+
+\begin{corollary}\label{sums}
+Fix an integer $D\ge2$, $0<\eta\le1$ and $\gamma\ge2$. Take all
+integer tuples of lengths $d+1$, $1\le d\le D$, satisfying
+\begin{gather*}
+ \sum_{i=0}^d x_i=0,\qquad \gcd(x_0,\ldots,x_d)=1,\qquad
+ \sum_{i\in I}x_i\ne0\quad(\varnothing\ne I\subsetneq\{0,\ldots,d\}),\\
+ H=\max_i|x_i|,\qquad P_S=\prod_{i=0}^d\operatorname{rough}_S(x_i)
+ <H^{1-\eta}.
+\end{gather*}
+The number of intervals $[\gamma^j\log2,\gamma^{j+1}\log2)$,
+$j=0,1,\ldots$, containing at least one such $\log H$ is at most
+\[
+ 10^{15}s\log(2s)D^8\eta^{-2}\max(1,\log_\gamma(sD/\eta)).
+\]
+The set $S$ is common to all the tuples.
+\end{corollary}
+
+\begin{proof}
+Since $P_S\ge1$, we have $H\ge2$, and primitivity excludes $d=1$.
+First assume $H\ge(D+1)^{2D/\eta}$. Start with the singleton
+partition of the indices. For a block $A$ put
+\[
+ y_A=\sum_{i\in A}x_i,\qquad b_{Av}=\max_{i\in A}\log_H|x_i|_v.
+\]
+Then $|y_A|_v\le K_v' H^{b_{Av}}$, with $K_\infty'=d+1$ and
+$K_v'=1$ at finite places. For a current partition $\mathcal A$
+with $r+1$ blocks put
+\[
+ q(I)=\sum_{v\in S}\left(\sum_{A\in I}b_{Av}-\max_{A\in I}b_{Av}\right),
+ \quad \varnothing\ne I\subseteq\mathcal A,\qquad
+ \mu=q(\mathcal A)/r .
+\]
+The global maximum at infinity is 1 and at each finite place zero,
+by primitivity. These maxima are preserved under merging because we
+keep bounds from the original summands. Initially
+$\mu=(\log_H P_S-1)/d<-\eta/d$.
+If $2\le|I|\le r$ and $q(I)>(|I|-1)\mu$, merge the blocks of $I$.
+The new slope $(q(\mathcal A)-q(I))/(r-|I|+1)$ is strictly smaller.
+For each $A$ and $i\in A$ we always have
+$\sum_{v\in S}b_{Av}\ge\log_H\operatorname{rough}_S(x_i)\ge0$,
+so $\mu\ge-1/r$.
+
+If only two blocks remain their sums are $y,-y$ with $y\ne0$.
+Using the smaller bound at every place gives
+$1\le\operatorname{rough}_S(y)\le(d+1)H^\mu<1$.
+Thus the procedure ends with $2\le r\le D$ and
+\begin{equation}\label{merge}
+ q(I)\le(|I|-1)\mu\quad(\varnothing\ne I\subseteq\mathcal A),\qquad
+ -1/r\le\mu<-\eta/d .
+\end{equation}
+Number the blocks $0,\ldots,r$ and coordinatize $\sum_{j=0}^r z_j=0$
+by $z_1,\ldots,z_r$. For $v\in S$ omit an index $h_v$ maximizing
+$b_{jv}$ and take the remaining coordinate forms with
+\[
+ \bar b_v=r^{-1}\sum_{j\ne h_v} b_{jv},\qquad
+ c_{jv}=(b_{jv}-\bar b_v)/3,\qquad Q=H^3 .
+\]
+Outside $S$ use the standard basis and zero weights. Now
+$\sum_v\bar b_v=\mu$. At infinity $b_{jv}\in[0,1]$ and at finite
+places $b_{jv}\in[-1,0]$ since $|x_i|\le H$. Thus $|c_{jv}|\le1/3$,
+and for the maxima $\gamma_v$ of the retained weights,
+\[
+ \sum_v\gamma_v\le(1-\mu)/3\le1/2,\qquad
+ \sum_{v,j}c_{jv}^2\le\tfrac13\sum_{v,j}|c_{jv}|
+ \le(2r/3)\sum_v\gamma_v\le r/3.
+\]
+
+To verify semistability take a $k$-dimensional algebraic subspace
+of the zero-sum space. Write it as the kernel of a matrix of full row
+rank $t=r+1-k$ in the $r+1$ coordinates. Its row space contains the
+all-ones row, so every column is nonzero. Make $t$ columns the
+identity by row operations and group all columns by their last nonzero
+row into $I_1,\ldots,I_t$. Choosing one per group gives an invertible
+triangular matrix. At each $v$ choose a column maximizing $b_{jv}$ in
+each group, including $h_v$ in its group. The complementary coordinates
+are available and restrict to a dual basis. Their total weight is
+\[
+ \tfrac13\left(\sum_{\nu=1}^t q(I_\nu)-k\mu\right)\le0
+\]
+by \eqref{merge} and $\sum_\nu(|I_\nu|-1)=k$.
+
+Adjoin standard coordinates with weight zero to reach dimension $D$.
+For any subspace, use the selected rows on its projection to the
+original coordinates and complete them by added coordinates giving
+a basis on the kernel of the projection. This preserves semistability.
+The squared-weight bound gives $\kappa=1$. There are only the $D$
+coordinate forms and $-\sum_{i=1}^r z_i$, and all nonzero maximal
+minors are $\pm1$, so $R=D+1$, $H_L=1$. The point
+$(y_1,\ldots,y_r,0,\ldots,0)$ is nonzero and has twisted height at most
+\[
+ (d+1)H^\mu\le H^{-\eta/(2D)}=Q^{-\delta},\qquad
+ \delta=\eta/(6D).
+\]
+Here the finite places outside $S$ contribute at most one.
+
+Use Theorem~\ref{moving} with $n=D$ and these data. Write
+$a=sD/\eta\ge2$ and $b=\max(1,\log_\gamma a)$.
+All tuples below the initial height cutoff or below the threshold
+$3\log H=\Phi\log2$ satisfy $\log H<\Phi\log2$, since
+$(2D/\eta)\log_2(D+1)\le2D^2/\eta<\omega\le\Phi$.
+The closed intervals remaining for $\log H$ have endpoint ratio
+$\omega$. The total number of occupied intervals is at most
+\[
+ \ceil{\log_\gamma\Phi}+(m-1)(2+\log_\gamma\omega).
+\]
+Indeed each closed interval meets at most $2+\log_\gamma\omega$
+of the prescribed half-open intervals. Directly,
+\[
+ m\le4\cdot10^9 sD^8\eta^{-2}\log(4s+4)\le2\cdot10^{10}a^{10},
+ \qquad \tau^{-1}\le6\cdot10^6 a^5 .
+\]
+Thus $\log m\le45\log a$, $\log\omega\le126\log a$ and
+$100D\log(100D(D+1))\le1000D\log a$.
+This gives $\log\Phi\le14000m\log a$, hence at most $15000mb$
+occupied intervals. Use $\log(4s+4)\le3\log(2s)$ to conclude.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{Ev96} J.-H. Evertse, \emph{An improvement of the quantitative
+subspace theorem}, Compositio Math. \textbf{101} (1996), 225--311.
+\url{https://www.numdam.org/item/CM_1996__101_3_225_0/}
+\bibitem{survey} J.-H. Evertse, \emph{On the quantitative Subspace
+Theorem}, arXiv:1008.2268v1 (2010), esp.~pp.~5--8.
+\url{https://arxiv.org/abs/1008.2268v1}
+\bibitem{EF} J.-H. Evertse and R.~G. Ferretti, \emph{A further improvement
+of the Quantitative Subspace Theorem}, Ann. of Math. (2)
+\textbf{177} (2013), 513--590.
+\url{https://doi.org/10.4007/annals.2013.177.2.4}
+\bibitem{ES} J.-H. Evertse and H.~P. Schlickewei, \emph{A quantitative
+version of the absolute subspace theorem}, J. Reine Angew. Math.
+\textbf{548} (2002), 21--127.
+\url{https://doi.org/10.1515/crll.2002.060}
+\bibitem{Faltings} G. Faltings, \emph{Diophantine approximation on
+abelian varieties}, Ann. of Math. (2) \textbf{133} (1991), 549--576.
+\url{https://doi.org/10.2307/2944319}
+\bibitem{Stephan} R. Stephan, \emph{The Evertse--Ferretti interval result
+for a set of weights, and the exponent $1/2$ in three complexity bounds},
+arXiv:2611.16536v1 (2026).
+\url{https://arxiv.org/abs/2611.16536v1}
+\end{thebibliography}
+\end{document}

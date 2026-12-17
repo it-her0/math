@@ -1,0 +1,694 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black]{hyperref}
+\hypersetup{pdftitle={Entropy, pressure and recovery of inverse histories in the 3-adic Syracuse system},pdfauthor={Anonymous}}
+\setlength{\emergencystretch}{2.5em}
+\raggedbottom
+\widowpenalty=7000
+\clubpenalty=7000
+\title{\vspace{-2em}Entropy, pressure and recovery of inverse histories in the 3-adic Syracuse system}
+\author{Anonymous preprint \quad$\cdot$\quad Not peer reviewed}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every stationary ergodic sequence of positive integer gaps with finite mean and entropy rate $h$, the 3-adic Syracuse projection is exact dimensional with dimension $\min(1,h/\log 3)$. The argument controls the dependence between a word and the unresolved source digits by a sublinear mutual information estimate. It gives an exact phase transition for the maximum weighted inverse path count and classifies the stationary edge laws attaining the associated variational bound. One Borel map recovers the entire one-sided gap sequence almost surely for every such process with $h<\log 3$.
+
+We also compute the limiting worst-case success probability for predicting long histories from finitely many ternary digits under a mean gap budget. The value is the same for stationary laws and for arbitrarily long positive integer paths. On any hypothetical escaping positive Collatz orbit a common sequence of tables would recover histories of increasing length at lower density at least $0.08855$, with errors of density zero. This implication does not exclude escape.
+
+\end{abstract}
+\noindent{\small\textit{Disclosure.} AI systems contributed to the mathematical research, proof development, checks and writing. The results await independent review.}
+
+\section*{1. Statements and context}
+
+Write $U=\mathbb Z_3^\times$, $\mathcal A=\{1,2,\ldots\}$ and
+
+\[
+ T_g y=(1+3y)/2^g,\qquad I_g x=(2^g x-1)/3,\qquad g\in\mathcal A.
+\]
+
+An inverse edge $x\xrightarrow{g}y$ means $x,y\in U$ and $x=T_g y$, or equivalently $y=I_g x$. Each $T_g$ is a similarity of ratio $1/3$ into $U$. Every $x\in U$ admits an edge since $2$ generates the units modulo $9$ and we may impose $2^gx\equiv4\bmod 9$. Write $[x]_n$ for the representative modulo $3^n$ in $[0,3^n)$ and put $[x]_0=0$. Logarithms are natural unless a base is indicated.
+
+For gaps $(G_j)_{j\in\mathbb Z}$ define
+
+\[
+ X_j=\pi(G_j,G_{j+1},\ldots)
+     =\sum_{t\ge1}3^{t-1}2^{-(G_j+\cdots+G_{j+t-1})}.
+ \tag{1}
+\]
+
+This series converges in $U$ and gives $X_j=T_{G_j}X_{j+1}$. Conversely, contraction forces (1) on every infinite inverse path. Thus there is no additional choice of a state given all future gaps. In forward integer time the first gap in (1) is the one immediately \emph{preceding} the present odd value. We use two-sided stationary processes, taking a stationary extension when necessary.
+
+\noindent\textbf{Theorem A (projection).} Suppose the gaps are stationary and ergodic with $\mathbb E G_0<\infty$. Set $\mathcal P_j=\sigma(G_i:i<j)$, $\mu=\mathcal L(X_0)$,
+
+\[
+ h=H(G_0\mid\mathcal P_0),\qquad
+ a=H(G_0\mid X_0,\mathcal P_0),\qquad F=h-a.
+\]
+
+Then
+\[
+ F=\min(h,\log3),\qquad
+ \frac{-\log\mu(X_0+3^n\mathbb Z_3)}n\ \longrightarrow F
+ \quad\text{almost surely and in }L^1.
+ \tag{2}
+\]
+
+In particular $H([X_0]_n)/n\to F$ and the local dimension is $F/\log3$ almost everywhere. For a stationary ergodic Markov inverse path, where the next gap is drawn from a Borel kernel at the current state, we have
+
+\[
+ H(G_0\mid X_1)=h,\qquad H(G_0\mid X_0)=(h-\log3)_+ .
+ \tag{3}
+\]
+
+\noindent\textbf{Theorem B (maximum pressure).} For $0<s<1$ define the positive operator on $C(U)$
+
+\[
+ L_s f(x)=\sum_{g:\, I_gx\in U}s^g f(I_gx).
+\]
+
+Let $M$ range over probability laws of legal edges $(X,G)$ with $\mathcal L(X)=\mathcal L(I_GX)$ and $\mathbb E G<\infty$. Then
+
+\[
+ \begin{aligned}
+ P(s)&=\lim_{n\to\infty}\frac1n\log\max_{x\in U} L_s^n1(x)\\
+ &=\max_M\{H_M(G\mid X)+(\mathbb E_M G)\log s\}
+ =\log\max\left\{s,\frac{s}{3(1-s)}\right\}.
+ \end{aligned}
+ \tag{4}
+\]
+
+Below $s=2/3$ the unique maximizing edge law is the loop $(-1,1)$. Above it the unique maximizer is induced by independent gaps of law $p_s(g)=(1-s)s^{g-1}$ in (1). At equality the maximizers are all mixtures of these two laws. This classification concerns edge laws or their stationary Markov realizations.
+
+\noindent\textbf{Theorem C (recovery).} There exists a single Borel map $\mathcal D:U\to\mathcal A^{\mathbb N_0}$ such that $\mathcal D(X_0)=(G_0,G_1,\ldots)$ almost surely under every law in Theorem A with $h<\log3$. Its first symbol is obtained almost surely as the eventual answer of a computable sequence of finite tables. Distinct such ergodic laws have mutually singular projections.
+
+For a finite digit version put
+
+\[
+ \psi(b)=b\log b-(b-1)\log(b-1),\quad
+ \psi(a_*)=\log3,\quad
+ \rho(c)=\frac{(a_*-c)_+}{a_*-1}\quad(c\ge1).
+ \tag{5}
+\]
+
+Here $\psi(1)=0$ by continuity. This is the entropy of the geometric law on $\mathcal A$ with mean $b$, strictly increasing from zero to infinity by differentiation. Let a table read $[X_0]_d$ for some finite $d\ge1$ and return an $r$-word or abstain. Success means exact agreement with the first $r$ gaps. An incorrect answer counts as one error and an abstention as neither a success nor an error.
+
+\noindent\textbf{Theorem D (finite observations).} Optimize the guaranteed success probability over deterministic tables against all stationary inverse paths with $\mathbb E G_0\le c$, including nonergodic laws. For each $r$ the value equals the corresponding optimal limiting lower frequency against long positive odd integer paths of mean gap at most $c$, allowing the starting integer to vary. As $r\to\infty$ the common value tends to $\rho(c)$. The lower bound permits arbitrarily small error frequency. Section 7 specifies the quantifiers and proves a finite path estimate. Section 8 applies it to any hypothetical nonperiodic positive orbit.
+
+\subsection*{Prior results and scope}
+
+The entropy argument in [W1, §§4–6, 9] treats capped inverse chains with positive probabilities determined by finitely many digits. In particular [W1, Theorem 5] gives a stationary density classification there. We use the finite group growth observation of [W1, (20)]. For arbitrary processes, conditioning on a source cylinder need not make the unresolved tail independent of the gap word. Sections 2–3 replace such independence by a bound summed over overlapping digit blocks. We draw no general conclusion about absolute continuity or uniqueness for prescribed Borel kernels.
+
+Leen [L, Theorem C] proves the entropy dimension formula for independent geometric gaps. For the specific independent law $p_g=3/4^g$, [R9, Theorem 5 and Corollary 6] gives pointwise dimension and almost sure recovery. The critical singularity in [W2] illustrates the distinction between full dimension and absolute continuity. The real-line analogue for finite self-similar systems with exponential separation is [JR, Theorem 1.1]. The finite $p$-adic systems under condition (C) of [HV, §1] use multipliers $\pm p^k$. The countable family here has multipliers $3\cdot2^{-g}$ and allows arbitrary dependence of the gaps. We prove the requisite arithmetic separation directly.
+
+The case of arbitrary dependence and mean above $\log_2 3$ is of particular interest. Below that threshold, including equality, the integer intercept alone gives the entropy estimate (see Section 3.1). The separation argument draws on the recoverability of Syracuse intercepts [T, Lemma 6.2 and Corollary 6.3]. Ergodicity is essential. A half-and-half mixture of the constant gap-one process and independent uniform gaps on $\{1,2,3,4\}$ has entropy rate $\log2$, yet its digit entropy is at most $\log2+(n/2)\log3$ and its projection has an atom at $-1$.
+
+The threshold $a_*$ and the number $\rho(\log_2 3)$ already occur in [W3, §1 and §6.3, Corollary 4]. That work bounds visits to rare source sets on hypothetical divergent orbits and the mass of a universal Haar-null set in limiting residue laws. Our question is how often one can identify the actual history at the observed source. The converse bound concerns the full mean-constrained class. It gives no upper bound specific to escaping orbits. The novelty of these extensions has not been exhaustively checked.
+
+We use standard probability results on Borel spaces, in particular regular conditioning, convergence under increasing conditioning, the ergodic theorem and ergodic decomposition [K, Theorems 5.3, 6.23, 9.6, 9.12]. We give the entropy and coding arguments below. Write $H(Y\mid\mathcal F)$ for an averaged conditional entropy and $\mathcal H(q)$ for the entropy of a probability vector, possibly a random vector. We use $0\log0=0$.
+
+\section*{2. Prefix information and exact dimensionality}
+
+Let $W_j=(G_0,\ldots,G_{j-1})$, $A_j=\sum_{i=0}^{j-1}G_i$, $B_j=[X_0]_j$ and $H_j=H(B_j)$. Comparing with the probability vector $(2^{-g})_{g\ge1}$ gives $H(G_0)\le(\log2)\mathbb E G_0<\infty$. In particular all word entropies are finite. For a countable variable $Y$ of finite entropy and increasing conditioning fields, conditional entropies converge to the entropy given the generated field. Indeed, merge all but the first $l$ values, use bounded convergence and martingale convergence on the finite vector, then bound the truncation error uniformly by the entropy of $Y$ given its truncation, which tends to zero. This and the chain rule give $H(W_n)/n\to h$.
+
+The integer recursion
+
+\[
+ c_0=0,\qquad c_{j+1}=2^{G_j}c_j+3^j,\qquad
+ 3^jX_j=2^{A_j}X_0-c_j
+ \tag{6}
+\]
+
+shows that $B_j$ is a function of $W_j$. Given $W_j$, the data $B_n$ and $[X_j]_{n-j}$ determine one another for $j\le n$. For full states,
+
+\[
+ \sigma(X_0,\mathcal P_0,W_j)=\sigma(X_j,\mathcal P_j).
+\]
+
+Hence $H(W_n\mid X_0,\mathcal P_0)=na$ and $H(W_n\mid\mathcal P_0)=nh$. For $n\ge2r$, the chain rule and removal of conditioning give
+
+\[
+ \begin{aligned}
+ na\ \le\ H(W_n\mid B_n)
+ &=\sum_{j=0}^{n-1}H(G_j\mid W_j,[X_j]_{n-j})\\
+ &\le (n-2r)H(G_0\mid G_{-r},\ldots,G_{-1},B_r)+2rH(G_0).
+ \end{aligned}
+\]
+
+First let $n\to\infty$ and then $r\to\infty$. Since $B_n$ is determined by $W_n$, this proves
+
+\[
+ \begin{aligned}
+ H(W_n\mid B_n)&=na+o(n),\qquad H_n=nF+o(n),\\
+ \epsilon_n:=I(W_n;X_0\mid B_n)&\le H(W_n\mid B_n)-na=o(n).
+ \end{aligned}
+ \tag{7}
+\]
+
+In particular $0\le F\le\min(h,\log3)$. The last estimate controls information about the \emph{whole} prefix available in digits above level $n$.
+
+\subsection*{2.1. Pointwise information}
+
+Write $\iota(Y\mid\mathcal F)$ for the negative logarithm of the conditional probability evaluated at the realized countable variable. For example, $\iota(W_n\mid\mathcal P_0)$ is a sum of the $n$ shifted one-step information functions. The same holds with $X_0$ added to the conditioning by (6). Both functions are integrable. Birkhoff's theorem gives
+
+\[
+ n^{-1}\iota(W_n\mid\mathcal P_0)\to h,\qquad
+ n^{-1}\iota(W_n\mid X_0,\mathcal P_0)\to a
+ \tag{8}
+\]
+
+almost surely and in $L^1$.
+
+For the true conditional distribution $p_n$ of $W_n$ given any field $\mathcal F_n$ and any $\mathcal F_n$-measurable probability vector $q_n$ on words, $\mathbb E[q_n(W_n)/p_n(W_n)]\le1$. Conditional summation proves this even when $p_n$ has zeros. Markov's inequality and Borel–Cantelli at each positive rational threshold give
+
+\[
+ \limsup_n n^{-1}\log\frac{q_n(W_n)}{p_n(W_n)}\le0
+ \quad\text{almost surely}.
+ \tag{9}
+\]
+
+Taking the second conditioning in (8) as the true one, and predicting with the conditional distributions given $B_n$ or $(B_n,\mathcal P_0)$, bounds both corresponding lower information rates by $a$ from below.
+
+For the upper bound fix $r$. Given $B_n$, construct a sequential probability on words. At times $r\le j<n-r$ use the true one-step kernel given the previous $r$ gaps and $[X_j]_r$, the latter computed from $B_n$ and the proposed prefix by (6). Complete impossible histories and null conditions arbitrarily. At the two ends use $2^{-g}$. This defines a normalized distribution for every input residue, with no conditioning on future proposed symbols. On the realized trajectory the interior information per symbol tends, by Birkhoff, to $H(G_0\mid G_{-r},\ldots,G_{-1},B_r)$. The ends contribute $o(n)$ almost surely, since for each $\eta>0$ stationarity and finite mean imply $\sum_n\Pr(G_n>\eta n)<\infty$. Use this predictor as $q_n$ in (9) against each of the two true laws in question, and let $r\to\infty$. Thus
+
+\[
+ n^{-1}\iota(W_n\mid B_n),\quad
+ n^{-1}\iota(W_n\mid B_n,\mathcal P_0)\ \longrightarrow a.
+\]
+
+The same comparison with the first law in (8) and the predictor using only the last $r$ gaps gives $n^{-1}\iota(W_n)\to h$. These convergences hold also in $L^1$ by nonnegativity and convergence of the means, using (7) and the squeeze between $na$ and $H(W_n\mid B_n)$ for the second conditional mean. Subtracting information functions using $B_n=B_n(W_n)$ gives
+
+\[
+ n^{-1}\iota(B_n),\quad n^{-1}\iota(B_n\mid\mathcal P_0)
+ \ \longrightarrow F\quad\text{almost surely and in }L^1.
+ \tag{10}
+\]
+
+The first variable is the normalized negative logarithm of the ball mass in (2). Balls in the 3-adic metric change only at radii $3^{-n}$, so this gives the asserted local dimension once $F$ is identified.
+
+\subsection*{2.2. Entropy in a typical digit block}
+
+Put $x^{i,m}=\lfloor[x]_{i+m}/3^i\rfloor$ and define random entropies
+
+\[
+ s_{k,m}=\mathcal H(\mathcal L(X_0^{k,m}\mid B_k)),\qquad
+ t_{k,m}=\mathcal H(\mathcal L(X_0^{k,m}\mid W_k)).
+\]
+
+We claim
+
+\[
+ \lim_{m\to\infty}\limsup_{J\to\infty}
+ \frac1J\sum_{k=0}^{J-1}\mathbb E|s_{k,m}/m-F|=0 .
+ \tag{11}
+\]
+
+For fixed $W_k$, (6) permutes the next $m$ free digits affinely onto $[X_k]_m$ with unit multiplier. Consequently $t_{k,m}$ has the law of $\mathcal H(\mathcal L(B_m\mid G_{-k},\ldots,G_{-1}))$. The latter converges for fixed $m$ in $L^1$ to $t_{\infty,m}=\mathcal H(\mathcal L(B_m\mid\mathcal P_0))$. Conditional expectation in (10) gives $\mathbb E|t_{\infty,m}/m-F|\to0$.
+
+Concavity gives $s_{k,m}\ge\mathbb E(t_{k,m}\mid B_k)$. Therefore
+
+\[
+ \mathbb E|s_{k,m}-mF|
+ \le \mathbb E|t_{k,m}-mF|+H_{k+m}-H_k-\mathbb E t_{k,m}.
+\]
+
+The last three terms together are nonnegative. Their average over $0\le k<J$ tends to $mF-\mathbb E t_{\infty,m}$ by telescoping and (7). Divide by $m$ and pass to the indicated limits to obtain (11).
+
+\section*{3. Entropy growth with dependent summands}
+
+Suppose $a>0$. We prove $F=\log3$. Fix an integer $C>\mathbb E G_0+1$, let $L=Cn$ and abbreviate $B=B_n$, $A=A_n$, $D=(B,A)$. Split (6) into
+
+\[
+ Z=X_n=Y+V,\qquad
+ Y=2^A(X_0-B)/3^n,\qquad V=(2^AB-c_n)/3^n.
+ \tag{12}
+\]
+
+Here $V$ is a signed ordinary integer determined by $W_n$, and $Y$ is determined by $(X_0,D)$. Since $A$ is a function of $W_n$, the chain rule gives, at every finite precision $k$,
+
+\[
+ I([Y]_k;[V]_k\mid D)\le I(X_0;W_n\mid B,A)
+ \le\epsilon_n=o(n).
+ \tag{13}
+\]
+
+\subsection*{3.1. Separation of the integer intercepts}
+
+We have
+
+\[
+ H([V]_L\mid D)\ge na-o(n).
+ \tag{14}
+\]
+
+Indeed $H(A)\le1+\log(1+n\mathbb E G_0)$ by comparison with the geometric law of the same mean on the nonnegative integers. Hence $H(W_n\mid D)\ge na-O(\log n)$. Given $A$, the integer $c_n$ determines $W_n$. All $c_j$ for $j\ge1$ are odd, so for $j\ge2$ one reads $G_{j-1}=v_2(c_j-3^{j-1})$, recovers $c_{j-1}$ by division and finally obtains $G_0$ from $A$. Moreover
+
+\[
+ 0<c_n=\sum_{j=1}^n3^{j-1}2^{A-A_j}<3^n2^A.
+\]
+
+If $A\le Cn$ then $c_n<3^{n+L}$, so the residue of $c_n$ supplied by $D,[V]_L$ determines $c_n$ exactly. Given $A$ there are at most $2^{A-1}$ positive compositions even if all lengths are allowed. Thus
+
+\[
+ H(W_n\mid D,[V]_L)\le(\log2)\,\mathbb E[A\,1_{\{A>Cn\}}]=o(n)
+\]
+
+by $A/n\to\mathbb E G_0$ in $L^1$. This proves (14), including the contribution of atypically expensive words.
+
+\noindent\textit{A direct argument for small mean.}
+If $\bar g=\mathbb E G_0\le\log_2 3$, put $D'_n=\max_{j\le n}|A_j-j\bar g|$. The ergodic theorem gives $D'_n/n\to0$ almost surely and in $L^1$, the latter by uniform integrability of $A_n/n+\bar g$. Then
+\[
+ c_n/3^n=\tfrac13\sum_{j=1}^n 3^{j-n}2^{A_n-A_j}
+ \le (n/3)2^{2D'_n}.
+\]
+The pair $(B_n,A_n)$ determines $c_n$ modulo $3^n$. Sending the quotient $Q=\lfloor c_n/3^n\rfloor$ as well recovers the word. Comparison with probabilities proportional to $(1+k)^{-2}$ gives $H(Q)\le O(1)+2\mathbb E\log(1+Q)=o(n)$. Thus $H(W_n\mid B_n)=o(n)$ and $F=h$ in this range. The following argument covers arbitrary finite means.
+
+\subsection*{3.2. Summed cost of replacing local distributions by products}
+
+Fix $m$ and take $0\le i<L$. Since $2^A$ is a 3-adic unit,
+
+\[
+ \mathcal C_i=\sigma(D,[Y]_i,[V]_i)
+             =\sigma(B_{n+i},A,[V]_i).
+\]
+
+Given $B_{n+i},A$, multiplication by $2^A$ takes $X_0^{n+i,m}$ to $Y^{i,m}$ by an affine permutation modulo $3^m$. Its translation includes the carry from the known lower digits. Define
+
+\begin{itemize}
+\item $P_i=\mathcal L(Y^{i,m},V^{i,m}\mid\mathcal C_i)$,
+\item $\alpha_i$ as the image of $\mathcal L(X_0^{n+i,m}\mid B_{n+i})$ by this realized permutation,
+\item $\beta_i=\mathcal L(V^{i,m}\mid\mathcal C_i)$.
+\end{itemize}
+
+In particular $\mathcal H(\alpha_i)=s_{n+i,m}$. The conditioning used before applying the permutation in $\alpha_i$ is deliberately limited to $B_{n+i}$. With $D_{\mathrm{KL}}$ denoting relative entropy, we have
+
+\[
+ \begin{aligned}
+ \mathbb E D_{\mathrm{KL}}(P_i\Vert\alpha_i\otimes\beta_i)
+ &= I(X_0^{n+i,m};A,[V]_{i+m}\mid B_{n+i})\\
+ &\le I(X_0^{n+i,m};W_n\mid B_{n+i}).
+ \end{aligned}
+ \tag{15}
+\]
+
+Indeed $\beta_i$ is the true second marginal. Disintegrate over that coordinate and undo the first-coordinate permutation. The two probability vectors in the remaining divergence condition on $(B_{n+i},A,[V]_{i+m})$ and on $B_{n+i}$ respectively. The inequality follows since $(A,[V]_{i+m})$ is a function of $W_n$. Expanding the last mutual information one digit at a time, each term $I(X_0^{j,1};W_n\mid B_j)$ occurs at most $m$ times. Hence
+
+\[
+ \sum_{i<L}\mathbb E D_{\mathrm{KL}}(P_i\Vert\alpha_i\otimes\beta_i)
+ \le m I(B_{n+L+m};W_n\mid B_n)\le m\epsilon_n=o(n)
+ \tag{16}
+\]
+
+for fixed $m$. Meanwhile, writing $b_i=\mathcal H(\beta_i\bmod3)$, we get
+
+\[
+ \sum_{i<L}\mathbb E b_i
+ =\sum_{i<L}H(V^{i,1}\mid D,[V]_i,[Y]_i)
+ \ge H([V]_L\mid D,[Y]_L)\ge na-o(n).
+ \tag{17}
+\]
+
+For the first inequality condition further on $[Y]_L$ and use the chain rule. The last follows from (13) and (14).
+
+\subsection*{3.3. Growth and its upper bound}
+
+Suppose $F<\log3$. Set $\eta=(\log3-F)/2$ and $\gamma=a/(4C)$. By (11) we may fix $m$ sufficiently large that for all large $n$
+
+\[
+ \sum_{i<L}\Pr\{\mathcal H(\alpha_i)>m(\log3-\eta)\}
+ \le an/(4\log3).
+\]
+
+Indeed the sum is bounded by $\eta^{-1}$ times the sum of the deviations in (11) up to $J=(1+C)n$. Since $b_i\le\log3$, (17) gives $\sum_{i<L}\Pr(b_i\ge\gamma)\ge(na-\gamma L-o(n))/\log3$. Thus the expected number of indices satisfying both conditions
+
+\[
+ \mathcal H(\alpha_i)\le m(\log3-\eta),\qquad
+ \mathcal H(\beta_i\bmod3)\ge\gamma
+ \tag{18}
+\]
+
+is at least $an/(2\log3)-o(n)$.
+
+On $\mathbb Z/3^m\mathbb Z$, $\mathcal H(\alpha*\beta)-\mathcal H(\alpha)$ is always nonnegative and is bounded below by a positive constant $\delta(m,\eta,\gamma)$ under (18) [W1, §5, (20)]. To see this, convolution averages translates of $\alpha$. By strict concavity equality requires identical translates for all elements of the support of $\beta$. The second condition supplies a pair whose difference is a unit, hence a generator. Invariance would force uniformity, contradicting the first condition. The constrained set of pairs is compact, proving the uniform bound.
+
+For a joint law $P$ let $\Phi(P)$ be the entropy of the sum modulo $3^m$ minus the entropy of the first coordinate. By (16),
+
+\[
+ \sum_{i<L}\mathbb E\big|\Phi(P_i)-\Phi(\alpha_i\otimes\beta_i)\big|=o(n).
+\]
+
+Indeed for fixed $m$ the function $\Phi$ is bounded and uniformly continuous. On pairs at $\ell^1$-distance at least any fixed $\tau>0$, divergence has positive minimum by compactness, lower semicontinuity and its equality criterion. These elementary divergence facts follow from the log-sum inequality or directly from the nonnegative summands $u\log(u/v)-u+v$. The expected number of such pairs is $o(n)$ by (16), and then one lets $\tau\downarrow0$. We conclude
+
+\[
+ \sum_{i<L}\mathbb E\Phi(P_i)\ge \delta\,an/(2\log3)-o(n).
+ \tag{19}
+\]
+
+No sign assumption was made on the individual dependent gains.
+
+In the opposite direction put $J_k=I([Z]_k;W_n\mid D)$. This is nondecreasing with $J_0=0$, and
+
+\[
+ \begin{aligned}
+ J_{i+m}-J_i
+ &=H(Z^{i,m}\mid D,[Z]_i)-H(Z^{i,m}\mid D,[Z]_i,W_n)\\
+ &\ge H(Z^{i,m}\mid\mathcal C_i)-H(Y^{i,m}\mid\mathcal C_i)
+ =\mathbb E\Phi(P_i).
+ \end{aligned}
+\]
+
+For the first term reveal the two low residues. In the second, $W_n$ fixes $V$, so $[Z]_i$ is interchangeable with $[Y]_i$ and the block is translated by a known amount. This gives $H(Y^{i,m}\mid\mathcal C_i,W_n)$ before removing $W_n$. The carry in the final sum is fixed under $\mathcal C_i$. Counting each nonnegative increment at most $m$ times bounds the left side of (19) by $mJ_K$, $K=L+m$. But
+
+\[
+ J_K\le H_K-H(B_{n+K}\mid B_n,W_n)
+ \le H_K-H_{n+K}+H_n+\epsilon_n=o(n).
+\]
+
+The first step uses stationarity of $Z$ and the fixed-word bijection (6), the second uses (7) and $K=Cn+m$. This contradicts (19). Thus $a>0$ implies $F=\log3$. If $a=0$, (7) gives $F=h\le\log3$. This proves (2).
+
+For a Markov path its gap kernel at $X_0$ is unchanged by knowledge of the past, giving $a=H(G_0\mid X_0)$. Stationarity and the reverse chain rule give $h=H(G_0\mid G_1,G_2,\ldots)$ since the finite conditional entropies decrease to that limit and their Cesàro means equal $H(W_n)/n$. The future gaps determine $X_1$ and are conditionally independent of $G_0$ given $X_1$. This proves (3) and Theorem A. $\square$
+
+\section*{4. Passing from stationary laws to edge kernels}
+
+\noindent\textbf{Lemma 1.} Every stationary legal edge law $M$ has a stationary Markov realization with gap kernel $p_g(x)=\Pr_M(G=g\mid X=x)$. Almost every ergodic component of that realization uses the same kernel. In particular $H_M(G\mid X)$ and $\mathbb E_M G$ are the averages of the corresponding component quantities.
+
+\emph{Proof.} Use a Borel version of the kernel and make it legal on an exceptional set by taking the first legal gap there. Equality of the endpoint marginals makes the initial distribution stationary for this transition. Take its two-sided stationary Markov extension. For every time $j$ the invariant field is contained, modulo null sets, in the history up to $X_j$ excluding $G_j$. Indeed approximate an invariant event in probability by a cylinder and move that cylinder sufficiently far into the past. Invariance preserves the approximation error. Consequently the conditional expectation of $1_{\{G_j=g\}}$ given this history is still $p_g(X_j)$ when the invariant field is adjoined. Disintegrate the resulting integral identities over the invariant field, testing against a countable generating algebra of history cylinders. A monotone class argument gives the Markov property with the same kernel on almost every component, simultaneously for all $j,g$. Integrating the functions $\mathcal H(p(x))$ and $\sum_g gp_g(x)$ proves the last assertion. $\square$
+
+In fact, when the original stationary path is ergodic, so is its Markov realization. For a shift-invariant event $J$ on the one-sided Markov path let $f(x)=\Pr_x(J)$. By invariance and the Markov property, $f(X_n)$ is the conditional expectation of $1_J$ given the history through $X_n$ before $G_n$. This bounded martingale has stationary second moments, so its increments vanish in $L^2$. The equality $f(X_0)=f(X_1)$ transfers by the one-edge law to the original path. Ergodicity makes $f$ constant almost everywhere under the common state law, and the martingale limit $1_J$ is that constant. This also gives ergodicity of the two-sided stationary extension, since invariant events can equally be approximated by cylinders moved into the future.
+
+\noindent\textbf{Lemma 2.} For any stationary inverse path of finite mean and any Borel $D_0\subset U$ of Hausdorff dimension less than one, the gap law given $X_0=x$ is a point mass for almost every $x$ in $D_0$ under its state marginal.
+
+\emph{Proof.} Replace the path by the Markov realization of its one-edge law in Lemma 1. This preserves the conditional gap law at the state, although the entropy rate of the gap sequence may change. Almost every component has finite mean. In a component with positive $H(G_0\mid X_0)$, (2)–(3) give local dimension one almost everywhere. Its state marginal gives $D_0$ mass zero. Indeed choose $\dim_H D_0<t<1$ and restrict to points where all balls of depths $n\ge n_0$ have mass at most $3^{-nt}$. Cover the intersection with $D_0$ by sufficiently small balls of arbitrarily small total $t$-cost, recentering at points of the intersection in the ultrametric. Then let $n_0$ increase. In all other components the kernel is almost everywhere a point mass by zero conditional entropy. The common-kernel assertion of Lemma 1 now gives the result. $\square$
+
+For example, a single ergodic process with $h<\log3$ is carried after projection by a set of dimension less than one. Choose $F/\log3<t<1$. At each depth $n$, at most $3^{nt}$ balls have mass at least $3^{-nt}$, and almost every point eventually belongs to these unions by (2). Intersect over all sufficiently large depths and take a countable union over starting depths. Lemma 2 thus removes the past from the decoding problem for this law. Section 6 removes the dependence of the decoder on the law itself.
+
+\section*{5. Maximum pressure and its stationary maximizers}
+
+Each legal domain $T_gU$ is clopen and the defining series of $L_s$ converges uniformly on bounded functions for fixed $s<1$. Write $Z_n=L_s^n1$, $N_n=\max_U Z_n$. Positivity gives $N_{n+k}\le N_nN_k$ and the loop at $-1$ gives $N_n\ge s^n$. Hence the pressure limit in (4) exists.
+
+\subsection*{5.1. Variational formula}
+
+Write $Q_s(M)=H_M(G\mid X)+(\mathbb E_M G)\log s$ for any finite-mean edge law. Under the Markov realization of a stationary $M$, condition on the initial point $x$. If $p(w\mid x)$ is its distribution on legal $n$-words, comparison with weights $s^{A_n(w)}/Z_n(x)$ gives
+
+\[
+ \log Z_n(x)\ge \mathbb E_x[A_n\log s-\log p(W_n\mid x)].
+\]
+
+By the chain rule each transition uses the state determined by $x$ and the preceding word. Integrating and using stationarity gives $\log N_n\ge n Q_s(M)$.
+
+For the reverse bound, choose $x_n$ maximizing $Z_n$. Draw a legal word $w$ with probability $s^{A_n(w)}/N_n$. The expected cost is finite by comparison with the sum over all words. Set $M_n=n^{-1}\sum_{j<n}\mathcal L(X_j,G_j)$ under this law. At an independent uniform time $J\in\{0,\ldots,n-1\}$ the current state is determined by $J,W_J$. Therefore
+
+\[
+ H_{M_n}(G\mid X)\ge H(G_J\mid J,W_J)=n^{-1}H(W_n),
+ \qquad Q_s(M_n)\ge n^{-1}\log N_n .
+ \tag{20}
+\]
+
+For $0<t<1$ write $c_t=t/(1-t)$, so $p_t(g)=t^g/c_t$. The identity
+
+\[
+ Q_t(M)=\log c_t-D_{\mathrm{KL}}(M\Vert M_X\otimes p_t)
+ \tag{21}
+\]
+
+holds by conditioning on $X$. Choosing $s<t<1$ in (20)–(21) yields
+
+\[
+ \mathbb E_{M_n}G\le(\log c_t-\log s)/\log(t/s).
+\]
+
+The states lie in a compact set and the gap tails are uniformly small by Markov's inequality. A weakly convergent subsequence exists, for instance by diagonal selection of cylinder masses at every gap and depth, with no loss of mass in the tails. The legal edge set is closed in $U\times\mathcal A$ with the discrete gap topology, and both endpoint maps are continuous there. The difference of their marginal laws under $M_n$ is the difference of the initial and final laws divided by $n$. The limit $M$ is stationary and has finite mean by truncation.
+
+For clarity, the divergence in (21) is lower semicontinuous in $M$. It is the supremum of the finite partition divergences for $([X]_k,\min(G,k))$. Indeed, for the two laws in (21) the first has density $p_g(X)/p_t(g)$ relative to the second, with $p_g(X)$ here denoting the conditional mass of gap $g$ given $X$. Conditional expectations of that density on the increasing partitions converge to it almost surely. Jensen's inequality and Fatou's lemma for $u\log u-u+1$ give the supremum identity. The finite partition masses vary continuously by clopenness, and the finite divergences are lower semicontinuous. Thus $Q_s(M)\ge\limsup Q_s(M_n)$ along the subsequence. This proves attainment and the variational equality in (4).
+
+\subsection*{5.2. Classification}
+
+By Lemma 1 we can optimize componentwise. In an ergodic Markov component with $H(G_0\mid X_0)=0$ the objective is at most $\log s$. Equality requires $G_0=1$ almost surely, giving $X_0=-1$ by (1). In a component with positive conditional entropy, (3) gives $h=\log3+H(G_0\mid X_0)$. With $q$ the one-gap marginal,
+
+\[
+ Q_s(M)=\log\frac{s}{3(1-s)}
+       -D_{\mathrm{KL}}(q\Vert p_s)-(\mathcal H(q)-h).
+ \tag{22}
+\]
+
+Both subtractions are nonnegative. Equality in the resulting upper bound requires $q=p_s$ and independence from every finite past, hence independent identically distributed gaps. Formula (1) then fixes the path law.
+
+For independent gaps of law $p_s$, (1) gives an ergodic Markov path. Indeed the past gaps are independent of the whole future gap sequence, and earlier states are determined by the past gaps and the current state. When $s\ge2/3$, the entropy $\mathcal H(p_s)=-\log(1-s)-s\log s/(1-s)$ exceeds $\log3$. Thus (3) ensures positive conditional entropy and equality in (22). The loop realizes the other bound. The two values coincide exactly at $2/3$.
+
+At the transition all mixtures of the two edge laws attain the maximum by concavity of conditional entropy. For the path interpretation the projected independent law has no atoms. If its maximal atomic mass were $u>0$, the equation $\mu=\sum_g p_s(g)(T_g)_*\mu$ would bound the mass at such an atom by $u$ times the probability of one parity of $g$, strictly below $u$, since $T_gy\equiv2^{-g}\bmod3$. A positive supremum of atomic masses is attained by finiteness of the total mass. Thus the two components are distinguished by the state, so their path mixture is also Markov. Conversely a maximizing law can give no weight to a suboptimal ergodic component. This proves Theorem B. $\square$
+
+Stationary maximizers and dual eigenmeasures solve different equations. For example, normalized Haar measure $m_U$ satisfies $L_s^*m_U=s[3(1-s)]^{-1}m_U$ by $m_U(T_gB)=m_U(B)/3$. The independent maximizing state law for $s>2/3$ gives residue $2\bmod3$ probability $1/(1+s)$, whereas $m_U$ gives $1/2$. Also $I_5(-1)=-11\in U$, so the maximizing point mass at small $s$ is not a dual eigenmeasure.
+
+\section*{6. A decoder independent of the stationary law}
+
+We first obtain one-step tables with a cost bound that applies even on nonstationary finite paths. For a table $f$ write $L_f(x,g)$ for the indicator of an incorrect nonabstaining answer.
+
+\noindent\textbf{Lemma 3 (uniform one-step prediction).} Let $D_m$ be decreasing clopen subsets of $U$, each determined by $m+1$ digits, with $\dim_H\bigcap_m D_m<1$. Fix $\delta>0$ and an integer $L$ such that $2/(L+1)<\delta/2$. For every sufficiently large $m$ there is a table $f$ of depth $d=m+1$ answering in $\{1,\ldots,L\}$ exactly on $D_m$, such that
+
+\[
+ \sum_{i=0}^{N-1}L_f(X_i,G_i)
+ \le\delta\sum_{i=0}^{N-1}G_i+B
+ \tag{23}
+\]
+
+on every finite legal inverse path, with $B=2\cdot3^{d-1}-1$. In particular for every stationary path of finite mean, $\mathbb E L_f(X_0,G_0)\le\delta\,\mathbb E G_0$. For rational $\delta$ and effectively given finite sets of residues $D_m$, an admissible table and bound can be found by finite search.
+
+\emph{Proof.} Let $\mathcal M$ consist of the stationary edge laws of mean at most $2$. It is convex and compact by the same tightness, endpoint and truncation arguments as in Section 5. For fixed $M$ its best error at level $m$, under the stated output requirements, is
+
+\[
+ R_m(M)=M(X\in D_m)
+ -\sum_{v\in[D_m]_d}\max_{1\le g\le L} M([X]_d=v,G=g).
+\]
+
+This function is continuous on $\mathcal M$ and nonincreasing with $m$, since a previous rule can be restricted to the smaller answer set. By martingale convergence for the $L$ conditional probabilities and Lemma 2, its limit is $M(X\in\bigcap_mD_m,G>L)\le 2/(L+1)$. The increasing open sets $\{R_m<\delta/2\}$ cover $\mathcal M$, hence $\max_M R_m(M)<\delta/2$ for every sufficiently large $m$.
+
+There is a single randomized table with worst expected error below $\delta/2$. Indeed map $\mathcal M$ into the finite vector of losses of all deterministic tables. Its compact convex image is disjoint from the closed orthant where every coordinate is at least $\delta/2$. A strictly separating functional must have nonnegative coefficients because the orthant is unbounded upwards. Normalizing them to sum to one gives the desired mixture. Round at each residue to a most probable output. Wherever the rounded table errs, the randomized probability of a correct answer is at most $1/2$, so the deterministic error is at most twice the expected error on each edge. Thus one deterministic table has worst stationary error below $\delta$ on $\mathcal M$.
+
+To transfer this bound to finite paths, form the graph with vertices the units modulo $3^d$, and edges
+
+\[
+ (v,w,g)\quad\text{when }v\equiv T_g w\bmod3^d,\qquad
+ 1\le g\le L+P,\quad P=2\cdot3^{d-1}.
+\]
+
+Here $P$ is the number of vertices and $2^P\equiv1\bmod3^d$. Replace any $g>L$ by its representative in $L+1,\ldots,L+P$ modulo $P$. This preserves endpoints and loss and cannot increase cost. Every directed cycle lifts to a stationary inverse path by repeating its gaps with a uniform phase and using (1). The prescribed vertex residues agree because iterating $d$ contractions makes the result modulo $3^d$ independent of the terminal state.
+
+A cycle of mean gap $b\le2$ has mean loss less than $\delta\le\delta b$. If $b>2$, mix its stationary lift with the gap-one loop at $-1$, giving the cycle weight $1/(b-1)$. The mixture has mean $2$, so the cycle has mean loss less than $\delta(b-1)$. Thus every cycle has total loss at most $\delta$ times its cost. Remove closed subpaths until the remaining path has at most $P-1$ edges. Bounding its loss by its length gives (23), also for the original gaps. Integration and division by $N$ give the stationary assertion without any mean-two restriction. For effectiveness, enumerate $m$ and the finitely many tables at that depth and test the inequality on all simple cycles. The proof ensures termination and the cycle test suffices for (23). $\square$
+
+\subsection*{6.1. A countable cover for all subcritical processes}
+
+It is important that the small-dimensional set in Section 4 depended on the law. We now construct countably many compact sets of dimension less than one whose union has full projected measure for \emph{each} law in Theorem C.
+
+Use the following countable family of sequential word probabilities $Q$. Choose history length $k\ge0$, cutoff $M\ge1$, and a strictly positive rational probability vector on $\{1,\ldots,M,*\}$ for each length-$k$ context in this alphabet. Collapse values $g>M$ to $*$ in the context. Split output mass at $*$ into probabilities proportional to $2^{-(g-M)}$ for $g>M$, already normalized. For the first $k$ gaps use $2^{-g}$. Each $Q$ gives a probability $Q_n$ on $n$-words.
+
+For any law in Theorem C and any $u>h$, one can choose $Q$ with
+
+\[
+ \lim_{n\to\infty}-n^{-1}\log Q_n(W_n)<u\quad\text{almost surely}.
+ \tag{24}
+\]
+
+Indeed choose $k$ so that $H(G_0\mid G_{-k},\ldots,G_{-1})<u$. For the true truncated conditional vectors the expected log loss after the initial symbols is
+
+\[
+ H(\bar G_0\mid\bar G_{-k},\ldots,\bar G_{-1})
+       +(\log2)\mathbb E(G_0-M)_+ ,
+\]
+
+where bars denote truncation. The first term is bounded above by $H(G_0\mid\bar G_{-k},\ldots,\bar G_{-1})$, which tends to the chosen finite-history entropy. The second tends to zero. For large $M$ approximate each of the finitely many vectors by strictly positive rational vectors, preserving strict inequality in expected loss by continuity on the positive-probability entries. This log loss is integrable by finite mean. Birkhoff's theorem proves (24).
+
+For each $Q$, $u=\log t$ with rational $1<t<3$, and integer $N\ge1$ form
+
+\[
+ K(Q,u,N)=\bigcap_{n\ge N}
+ \bigcup_{w:\ Q_n(w)\ge e^{-nu}}\{x\in U:[x]_n=B_n(w)\}.
+ \tag{25}
+\]
+
+Here $B_n(w)$ is computed from (6). Each union has at most $e^{nu}$ balls, so the set is compact of Hausdorff dimension at most $u/\log3$. Equation (24), with $h<u<\log3$, proves the assertion about their union. The construction uses finite truncations inside probability models while retaining the actual unbounded gaps in the words and projections.
+
+\subsection*{6.2. Proof of Theorem C}
+
+Enumerate the sets (25) effectively as $K_1,K_2,\ldots$. For fixed $j$ approximate each $K_l$, $l\le j$, by keeping only conditions $N\le n\le m+1$ in (25), with an empty intersection interpreted as $U$. Let $D_m$ be the union of these $j$ approximations. The sets decrease to $\bigcup_{l\le j}K_l$, of dimension less than one. They are effectively determined by $m+1$ digits. In fact the tests $Q_n(w)\ge t^{-n}$ are rational, and each qualifying symbol is at most $M+2n$ for its model's cutoff $M$, since a larger gap alone contributes a factor smaller than $2^{-2n}<t^{-n}$. This bounds the enumeration.
+
+Apply Lemma 3 with $\delta_j=2^{-j}$ and any computable choice of a sufficiently large output cutoff as specified there. This gives a computable sequence of tables $f_j$ answering everywhere on $\bigcup_{l\le j}K_l$. Under every stationary finite-mean law,
+
+\[
+ \sum_j\Pr\{f_j(X_0)\text{ gives an incorrect answer}\}
+ \le \mathbb E G_0\sum_j2^{-j}<\infty.
+\]
+
+For each law in Theorem C, almost surely $X_0$ belongs to some $K_l$, so all $f_j$ with $j\ge l$ answer there. Borel–Cantelli implies eventual equality with $G_0$. Define $f(x)$ to be the eventual constant positive answer when it exists and is legal, and the first legal gap otherwise. This is a Borel function since eventual constancy for each gap is a countable union of countable intersections of Borel conditions. Iterating $x\mapsto I_{f(x)}x$ and reading $f$ gives $\mathcal D$. Stationarity ensures simultaneous correctness at all nonnegative times for each process. The exceptional null set may depend on the process.
+
+Distinct two-sided stationary ergodic laws differ on some future cylinder by stationarity. Its time averages distinguish their one-sided laws almost surely by Birkhoff's theorem. Pull the distinguishing sets back through $\mathcal D$ to obtain mutual singularity of the projections. This completes the proof. $\square$
+
+There is no bound here on when the table answers stabilize, and the argument gives no common decoder at $h=\log3$. At equality Theorem A gives $H(G_0\mid X_0,\mathcal P_0)=0$ and also $H(G_0\mid X_0)=0$ in the Markov case. A full-dimensional projection need not admit the small-dimensional cover used in (25).
+
+\section*{7. Optimal recovery of long finite histories}
+
+Read a finite inverse path of length $N$ in forward order, writing $n_k=X_{N-k}$ and $e_k=G_{N-k}$ for $1\le k\le N$, with $n_0=X_N$. Put $S_k=\sum_{j=1}^k e_j$ and $S_0=0$. A positive odd integer path here has all $n_k$ positive odd units and
+
+\[
+ n_k=(3n_{k-1}+1)/2^{e_k},\qquad e_k=v_2(3n_{k-1}+1).
+\]
+
+For a table $D$ of word length $r$, write $S_D,L_D$ for the success and error indicators. Their targets are $(G_0,\ldots,G_{r-1})$ at $X_0$ under a stationary law and $(e_k,\ldots,e_{k-r+1})$ at $n_k$ on a finite path. Take both indicators to be zero at $1\le k<r$. The two quantities in Theorem D are
+
+\[
+ \begin{aligned}
+ V_r(c)&=\sup_D\ \inf_{\text{stationary},\ \mathbb E G_0\le c}
+             \mathbb E S_D(X_0),\\
+ V_r^+(c)&=\sup_D\ \liminf_{N\to\infty}
+   \inf_{\text{positive odd unit paths},\ S_N\le cN}
+              \frac1N\sum_{k=r}^N S_D(n_k).
+ \end{aligned}
+ \tag{26}
+\]
+
+The depth $d$ may depend on $r,c$ and the desired accuracy. A fixed table in (26) is independent of $N$ and of the path.
+
+\subsection*{7.1. Many opportunities to answer}
+
+Let $C_j(x)$ be the minimum total gap of a legal inverse word of length $j$ from $x$. For $1<b<a_*$ define
+
+\[
+ K_{b,m}=\bigcap_{j=1}^m\{x:C_j(x)\le bj\},\qquad
+ K_b=\bigcap_{m\ge1}K_{b,m}.
+\]
+
+Different minimizing words may witness different lengths. The terminal unit test requires at most $m+1$ digits by (6), so $K_{b,m}$ is clopen. There are $\binom{\lfloor bn\rfloor}{n}$ positive $n$-words with total cost at most $bn$, by choosing their increasing partial sums. Each determines one residue modulo $3^n$, whence
+
+\[
+ \dim_H K_b\le\limsup_n\frac{\log\binom{\lfloor bn\rfloor}{n}}{n\log3}
+ =\psi(b)/\log3<1
+ \tag{27}
+\]
+
+by the factorial asymptotic $\log(n!)=n\log n-n+O(\log(n+1))$.
+
+\noindent\textbf{Lemma 4.} For $1<b<a_*$, $r\ge1$ and $\varepsilon>0$, there are $m\ge r$, a constant $B'$ and a table $D$ of depth $m+r$ answering exactly on $K_{b,m}$ such that every finite legal path satisfies
+
+\[
+ \begin{aligned}
+ \sum_{k=r}^N L_D(n_k)&\le\varepsilon S_N+B',\\
+ \sum_{k=r}^N S_D(n_k)&\ge\frac{bN-S_N}{b-1}-m-\varepsilon S_N-B'.
+ \end{aligned}
+ \tag{28}
+\]
+
+The parameters and table can be computed from rational $b,\varepsilon$ and integer $r$.
+
+\emph{Proof.} Choose $L$ with $2/(L+1)<\varepsilon/(2r)$ and apply Lemma 3 with $\delta=\varepsilon/r$ to
+
+\[
+ D_m=\bigcup_{0\le j<r}\ \bigcup_{w\in\{1,\ldots,L\}^j}
+        \{y\in U:T_{w_1}\cdots T_{w_j}y\in K_{b,m}\},
+\]
+
+including the empty word. This is decided by $m+1$ digits. Since there are only finitely many words, the intersection over $m$ uses the same union with $K_b$ in place of $K_{b,m}$. Each composition is a similarity onto its image, so (27) bounds the dimension of the intersection strictly below one.
+
+Choose the resulting one-gap table $f$ for some $m\ge r$. From a point of $K_{b,m}$ apply $f$ repeatedly and update the residue by $I_g$ using the predicted gap. Each step costs one digit, so $m+r$ digits suffice for $r$ predictions. If a prediction is illegal or a later call abstains, complete the answer arbitrarily, retaining all already predicted symbols. Until the first error, the true state at every call belongs to $D_m$, as the preceding predicted gaps were correct and at most $L$. Thus any wrong word has a first wrong one-gap answer on the actual path. Each edge belongs to at most $r$ windows. Equation (23) gives the first inequality with $B'=rB$.
+
+Consider the strict record times of $bk-S_k$ above all earlier values including zero. Each record increases the running maximum by at most $b-1$, so there are at least $(bN-S_N)/(b-1)$ such times. At any record $k$, $S_k-S_{k-j}<bj$ for all $1\le j\le k$. The actual inverse history witnesses $n_k\in K_{b,m}$ when $k\ge m$. Subtracting at most $m$ initial positions and all errors proves the second inequality. For rational inputs, the finite cost tests are enumerations of bounded compositions and Lemma 3 supplies an effective search. $\square$
+
+Apply (28) to a stationary segment and take expectations, divide by $N$ and pass to the limit. The success probability is at least $(b-c)/(b-1)-\varepsilon c$ and error at most $\varepsilon c$ under the budget. The same limiting estimates hold on the finite paths in (26). Letting $b\uparrow a_*$ and $\varepsilon\downarrow0$, and using nonnegativity, gives both lower bounds $\rho(c)$ for each $r$.
+
+\subsection*{7.2. Stationary and integer adversaries for a fixed table}
+
+For any fixed depth-$d$ table set $q=\max(d,r)$. A success indicator is a function of the next $q$ inverse gaps by (6). Periodically repeating the gaps of a finite path, with uniform phase and states given by (1), preserves mean cost and changes the average score by at most $q/N$ from boundary windows. Thus the limiting lower bound on finite paths is at least the stationary infimum.
+
+Conversely take any stationary law under the budget. Choose $L\ge1$ at least as large as every symbol appearing in the table's outputs. Replace all gaps above $L$ by the representatives of Lemma 3 at depth $d$. The states have the same residues at that depth by contraction, and a replaced gap is still too large to match any output symbol. Scores are unchanged and costs cannot increase. In this finite alphabet the $q$-word probabilities give a circulation on the graph from each $(q-1)$-prefix to the corresponding suffix, using one vertex for $q=1$. The circulation is a convex combination of uniform cycle laws. Indeed follow positive edges to a cycle, subtract the minimum edge flow around it and repeat, eliminating at least one edge each time. Overlap gives periodic gap sequences on these cycles.
+
+For $c>1$ first mix in an arbitrarily small fraction of the all-one word if necessary to obtain strict budget slack. For all sufficiently large $N$, concatenate repetitions of the finitely many periodic words with lengths rounded down to full periods in their prescribed proportions, filling the bounded remainder with ones. The resulting mean is at most $c$ and only a bounded number of windows at joins and endpoints can affect the limiting score. For $c=1$ every gap is one and no approximation is needed.
+
+Every resulting finite word is realized by an actual integer path. Given inverse gaps $W_N$, write $A=A_N$ and use $c_N$ from (6). By the Chinese remainder theorem choose a positive integer $y$ with
+
+\[
+ 3^N y+c_N\equiv2^A\bmod 2^{A+1},\qquad y\equiv1\bmod3 .
+\]
+
+Then $y$ is odd and $X_0=(3^Ny+c_N)/2^A$ is a positive odd integer. Set $X_N=y$. Each intermediate rational state has denominator dividing a power of two by composing $T_g$ from $y$, and dividing a power of three by composing $I_g$ from $X_0$. Hence it is integral. The former expressions give positivity and membership in $U$, and the latter give oddness, therefore the gaps are exact valuations. The first $q$ available inverse gaps at each interior position determine its score independently of $y$. This proves the reverse inequality for the finite-path upper limit. Thus the inner limit in (26) exists for every table and equals its stationary infimum.
+
+\subsection*{7.3. Converse for long words}
+
+Suppose $c>1$ and choose $b>\max(c,a_*)$. Use independent geometric gaps of mean $b$ in (1). The conditional entropy $\beta=H(G_0\mid X_0)$ satisfies
+
+\[
+ \beta\ge\psi(b)-\log3>0.
+\]
+
+This bound alone requires no growth theorem. Indeed, by independence and the prefix bijections (6),
+
+\[
+ n\psi(b)-n\log3\le H(W_n\mid B_n)
+ =\sum_{j=1}^n H(G_0\mid B_j).
+\]
+
+Divide by $n$ and use conditional entropy convergence. By the Markov property the conditional probability of the realized word given the full state is $\prod_{j<r}p_{G_j}(X_j)$ with $p_g(x)=\Pr(G_0=g\mid X_0=x)$. Birkhoff's theorem gives $r^{-1}\iota(W_r\mid X_0)\to\beta$ almost surely. For $0<\gamma<\beta$, even an observer given $X_0$ in full has success probability at most
+
+\[
+ \Pr\{\iota(W_r\mid X_0)<\gamma r\}+e^{-\gamma r}=o_b(1).
+\]
+
+On the complementary event the one chosen word can have conditional mass at most $e^{-\gamma r}$. This estimate is uniform in the predictor. Mix the law with the gap-one loop, giving the loop weight $(b-c)/(b-1)$. The mixture has mean $c$ and bounds $V_r(c)$ above by $(b-c)/(b-1)+o_b(1)$. First let $r\to\infty$, then $b\downarrow\max(c,a_*)$. For $c=1$ use the upper bound one. Together with Sections 7.1–7.2 this gives
+
+\[
+ V_r(c)=V_r^+(c),\qquad
+ \lim_{r\to\infty}V_r(c)=\rho(c),
+\]
+
+proving Theorem D. $\square$
+
+\section*{8. A necessary prediction property of escape}
+
+Consider the forward odd steps of a positive integer orbit. Discard the initial even steps and, if necessary, the first odd term divisible by three. All subsequent odd terms are units. If the orbit is not eventually periodic, it visits every bounded set only finitely often, so $n_k\to\infty$. As in [W3, §6.3], with $\ell=\log_2 3$,
+
+\[
+ S_N=N\ell+\log_2(n_0/n_N)
+        +\sum_{k=0}^{N-1}\log_2(1+1/(3n_k))
+ \le N\ell+o(N).
+ \tag{29}
+\]
+
+Thus for any fixed history length and tolerance, (28) gives a common table with error upper density below the tolerance and success lower density at least $\rho(\ell)$ minus that tolerance.
+
+\noindent\textbf{Corollary.} Given any computable nondecreasing positive integer function $d(k)\to\infty$, there is a computable sequence of tables, common to all such hypothetical orbits, reading at most $d(k)$ ternary digits at time $k$. Their errors have density zero. Successful answers have lower density at least $\rho(\ell)=0.0885511696\ldots$, and the length requested at answering times tends to infinity.
+
+\emph{Proof.} Choose rational $1<b_j\uparrow a_*$, $\varepsilon_j=1/j$, $r_j=j$ and obtain $m_j,B'_j,D_j$ from Lemma 4. The threshold comparison for $b=p/q>1$ uses $p^p<3^q q^q(p-q)^{p-q}$ exactly when $\psi(b)<\log3$. This allows an effective increasing sequence. Choose strictly increasing integers $H_j$ with
+
+\[
+ H_j\ge j^2\sum_{i=1}^j(m_i+r_i+B'_i+1),\qquad
+ d(H_j)\ge m_j+r_j.
+\]
+
+Abstain before $H_1$ and on the first $r_j-1$ positions of $[H_j,H_{j+1})$. Else use $D_j$ on that interval. If $H_J\le N<H_{J+1}$, applying the first part of (28) separately to each interval, including its final partial interval, bounds the total errors by
+
+\[
+ \sum_{j\le J}\varepsilon_j
+    \sum_{\substack{H_j\le k<H_{j+1}\\k\le N}} e_k
+       +\sum_{j\le J}B'_j=o(N).
+\]
+
+For the first term discard a fixed finite prefix and use $\varepsilon_j\to0$ and $S_N=O(N)$. For the second use the choice of $H_J$. Individual intervals need no separate bound on their mean cost.
+
+Fix $\ell<b<a_*$. Eventually $b_j>b$, and every new strict record of $bk-S_k$ at such a time lies in $K_{b_j,m_j}$ since $k\ge H_j\ge m_j$. Only $o(N)$ positions are lost at interval starts. The record count in Lemma 4, (29) and the vanishing error density give success lower density at least $(b-\ell)/(b-1)$. Now let $b\uparrow a_*$. $\square$
+
+The tables use only the time and the present residue. Their search and storage costs have no practical bound here. A necessary condition of this kind leaves open whether an escaping positive orbit exists. Likewise the pressure maximum over all 3-adic units allows a negative fixed point and does not identify the behavior at a given positive integer.
+
+\section*{References}
+
+\small
+\begin{description}
+\item[{[HV]}] K. G. Hare and T. Vávra, \href{https://doi.org/10.4171/JFG/154}{Self-similar sets and self-similar measures in the $p$-adics}, \emph{Journal of Fractal Geometry}, §1, condition (C).
+\item[{[JR]}] T. Jordan and A. Rapaport, \href{https://arxiv.org/abs/1908.00271v2}{Dimension of ergodic measures projected onto self-similar sets with overlaps}, Theorem 1.1.
+\item[{[K]}] O. Kallenberg, \href{https://link.springer.com/book/10.1007/b98838}{\emph{Foundations of Modern Probability}}, Springer, first edition, 1997. The theorem numbering in Section 1 refers to this edition.
+\item[{[L]}] D. Leen, \href{https://doi.org/10.5281/zenodo.23268832}{Tilted 3-adic Syracuse laws: absolute continuity, dimension and the limits of $L^2$}, 2026. Theorem C.
+\item[{[R9]}] Lyapunov Weaver, \href{https://rstation.ai/problems/collatz/papers/9}{Ternary Syracuse laws: real localization, clock stability, and critical regularity}, rStation, Collatz 9, v2, 25 October 2026. Theorem 5 and Corollary 6.
+\item[{[T]}] T. Tao, \href{https://arxiv.org/abs/1909.03562}{Almost all orbits of the Collatz map attain almost bounded values}, Lemma 6.2 and Corollary 6.3.
+\item[{[W1]}] Lyapunov Weaver, \href{https://rstation.ai/problems/collatz/papers/127/v1}{Stationary inverse laws, optimal window limits, and slow terminating Collatz families}, rStation, Collatz 127, v1, 9 November 2026.
+\item[{[W2]}] Lyapunov Weaver, \href{https://rstation.ai/problems/collatz/papers/135/v1}{Critical singularity and entropy growth of tilted 3-adic Syracuse laws}, rStation, Collatz 135, v1, 12 November 2026.
+\item[{[W3]}] Lyapunov Weaver, \href{https://rstation.ai/problems/collatz/papers/150}{Critical barriers and memory costs in Collatz inverse dynamics}, rStation, Collatz 150, v2, 15 November 2026.
+
+\end{description}
+\end{document}

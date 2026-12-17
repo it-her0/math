@@ -1,0 +1,56 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+
+\title{A fixed-vector counterexample to Mori's\\ Mersenne criterion for Cuntz representations}
+\author{Anonymous\thanks{AI disclosure. An AI system (OpenAI Codex) conducted the research and drafted this note. This manuscript has undergone no peer review.}}
+\date{December 17, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In the specific representation $\rho_5$ constructed by Mori in arXiv:2612.16290v1, the Cuntz generator $\rho_5(s_1)$ fixes $e_1+e_3$. Since $5$ is non-Wieferich and lies outside the Mersenne family, this gives a counterexample to Lemma~6.1 and to $(\mathrm{ii})\Rightarrow(\mathrm{i})$ of Theorem~6.2. The first-return map assigns the same branch itinerary to the two coordinates. The Mersenne criterion holds for fixed vectors drawn from the distinguished basis.
+\end{abstract}
+
+\section{The counterexample}
+
+All references to numbered results of Mori in this note concern version~1 of \cite{mori}. For a positive odd $q$, let $f(n)=qn+1$ on odd positive integers and $f(n)=n/2$ on even ones. Use Mori's section $\Sigma=A\sqcup B$, where $A$ consists of positive odd integers whose residues modulo $q$ belong to $\langle 2\rangle$, and $B=qA+1$. Write $P$ for the first-return map to $\Sigma$. On $\ell^2(\Sigma)$, the partial forward operators $T_1,T_2$ send $e_n$ to $e_{P(n)}$ on $A,B$, respectively, and vanish on the other branch. In Theorem~5.4, the represented generators are $S_1=\rho_q(s_1)=T_1^*T_2^*$ and $S_2=\rho_q(s_2)=T_2^*$.
+
+For $q=5$, the order of $2$ modulo $5$ is $4$, and $\gcd(5,(2^4-1)/5)=1$. Thus $5$ meets the non-Wieferich hypothesis, whereas $5+1=6$ rules out the Mersenne form. Here $A$ consists of the positive odd integers prime to $5$, and $B$ consists of the positive integers with residues $6,16,36,46$ modulo $50$. The orbit of $1$ in Example~4.4(ii) of \cite{mori} gives the return cycle
+\[
+  1\xrightarrow{P}6\xrightarrow{P}3\xrightarrow{P}16\xrightarrow{P}1.
+\]
+The intermediate values $8,4,2$ between $16$ and $1$ all lie outside $\Sigma$. The restriction $P|_B$ is injective. If two distinct elements of $B$ return to the same $y$, they are both of the form $2^j y$ with $j\ge 1$, so the larger one reaches the smaller before it reaches $y$, contrary to first return. Since $P|_A$ is the bijection $n\mapsto 5n+1$ onto $B$, the adjoints give
+\[
+ S_1 e_1=T_1^*e_{16}=e_3,
+ \qquad
+ S_1 e_3=T_1^*e_6=e_1.
+\]
+Consequently $(e_1+e_3)/\sqrt{2}$ is a fixed unit vector. The forward branch itineraries of $1$ and $3$ under $P$ both equal $(12)^\infty$. The proof of Lemma~6.1 uses the passage from equality of those itineraries to equality of their starting points. This passage fails after first return, which discards intermediate steps of $f$.
+
+\section{Scope of the correction}
+
+\paragraph{Fixed basis vectors.}
+For any $q$ in the non-Wieferich setting of Theorem~5.4, a fixed basis vector satisfies $n\in A$ and $2^k n=qn+1$ for the unique corresponding backward halving length $k\ge1$. Thus $(2^k-q)n=1$, and hence $n=1$ and $q=2^k-1$. Conversely, if $q=2^k-1$, then $1$ belongs to $A$ and $P(1)=2^k$. This is the least element of $B$, so its next return is to $1$. Therefore $S_1e_1=e_1$.
+
+\paragraph{Fixed vectors and copies of $\rho_1$.}
+The other two cycles in Mori's Example~4.4(ii) restrict to the return cycles $(13,66,33,166,83,416)$ and $(17,86,43,216,27,136)$, in forward order. The residue test for $B$ above verifies that the intermediate even values in the two original cycles lie outside the section. The generator $S_1$ permutes the odd coordinates of each cycle in reverse order, giving two further fixed unit vectors by taking normalized sums. The three vectors have disjoint supports, so $\dim\ker(S_1-I)\ge 3$.
+
+To see how the fixed vectors bear on Theorem~6.2, take any fixed unit vector $\xi$. The Cuntz relations imply $S_1^*\xi=\xi$ and $S_2^*\xi=0$. Let $W$ consist of the empty word and all words in $1,2$ ending in $2$. The vectors $S_w\xi$, $w\in W$, are orthonormal. Indeed, cancellation of common prefixes either gives zero at a differing letter or leaves a nonempty suffix ending in $2$. For such a suffix $u$, the scalar $\langle\xi,S_u\xi\rangle$ is zero by stripping initial $1$'s and using $S_2^*\xi=0$. The closed span of these vectors reduces both $S_i$, because prepending or deleting an initial letter stays within the word family, with the empty word governed by the equations for $\xi$. For $q=1$, the generators act on the basis by $n\mapsto 2n-1$ and $n\mapsto 2n$. The same words applied to $e_1$ produce each basis vector once, as is seen by recovering the first letter from parity until the index falls to $1$. Thus $\xi$ gives an isometric intertwiner from $\rho_1$ to $\rho_q$. Conversely, any nonzero intertwiner sends $e_1$ to a nonzero fixed vector, since $e_1$ is cyclic for $\rho_1$. Applying the prefix calculation to two orthogonal fixed vectors shows that their copies are orthogonal. It follows that $\rho_5$ contains at least three orthogonal copies of $\rho_1$, so the implications from (iii) and (iv) to (i) fail as well.
+
+The argument for Corollary~6.3 that uses the defective criterion requires reconsideration. Its conclusion remains open in this note. The counterexample lies outside the Mersenne hypothesis of Theorem~6.4, and the ordinary $3x+1$ conjecture is unaffected.
+
+\paragraph{Prior work and formal verification.}
+The three arithmetic cycles already appear in Mori's Example~4.4(ii). The fixed copies also fit the existing decomposition theory for periodic generalized permutative representations \cite[Theorems~1.2, 1.3 and 1.5]{kawamura}. The contribution here is the explicit application to the erroneous criterion in version~1. Publication priority is undetermined. The accompanying \texttt{MoriFive.lean} verifies the section predicates, return computation and injectivity, and the fixed-vector identities for integer coordinate functions. The passage to the complex Hilbert space and the representation-theoretic argument are given above. To check the file with Lean 4.36.0 and its standard library, run
+\par\smallskip
+\noindent{\small\verb|lean +leanprover/lean4:v4.36.0 -DwarningAsError=true MoriFive.lean|}
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{mori} Takehiko Mori, \emph{Representations of the Cuntz Algebra Associated with Certain $qx+r$ Problems}, \href{https://arxiv.org/abs/2612.16290v1}{arXiv:2612.16290v1}, 2026.
+\bibitem{kawamura} Katsunori Kawamura, \emph{Generalized permutative representations of Cuntz algebras}, \href{https://arxiv.org/abs/math/0505101v2}{arXiv:math/0505101v2}, 2006.
+\end{thebibliography}
+
+\end{document}
